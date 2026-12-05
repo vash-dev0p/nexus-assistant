@@ -24,15 +24,17 @@ function initializeDatabase() {
   db.run(
     `
     CREATE TABLE IF NOT EXISTS notes (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      userId INTEGER,
-      title TEXT,
-      content TEXT,
-      category TEXT,
-      type TEXT,
-      createdAt TEXT,
-      updatedAt TEXT
-    )
+ id INTEGER PRIMARY KEY AUTOINCREMENT,
+ userId INTEGER,
+ title TEXT,
+ coreThought TEXT,
+ content TEXT,
+ inputMethod TEXT,
+ category TEXT,
+ type TEXT,
+ createdAt TEXT,
+ updatedAt TEXT
+)
   `,
     (err) => {
       if (err) {
