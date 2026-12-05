@@ -32,18 +32,51 @@ Cloud Deployment & Portfolio
 
 ## 🚧 In Progress
 
+### v0.6.1
+Memory Foundation
+
+- Memory Unit Architecture
+- Core Thought Support
+- Input Method Support
+- Two-Step Memory Creation
+- Memory Unit Card Layout
+- Nexus Memory Vision Documentation
+
+---
+
 ### v0.7.0
 Telegram Mini App
+
+- Dashboard
+- Memory Units
+- Profile
+- Settings
 
 ---
 
 ## 🔮 Planned
 
 ### v0.8.0
-AI Assistant
+Voice Memory
+
+- Voice Capture
+- Audio Attachments
+- Speech-to-Text
 
 ### v0.9.0
-Automations
+AI Memory Assistant
+
+- AI Titles
+- Core Thought Generation
+- Memory Search
+- Memory Recall
 
 ### v1.0.0
 Nexus Memory Platform
+
+- Memory Books
+- Memory Units
+- Memory Calendar
+- Memory Map
+- Shared Memories
+- Personal Knowledge System
