@@ -230,4 +230,4 @@ bot.on("message:text", async (ctx) => {
 
 bot.start();
 
-console.log("✅ Nexus Assistant v0.6.0 online");
+console.log("✅ Nexus Assistant v0.6.1 - Memory Foundation. 🚀");

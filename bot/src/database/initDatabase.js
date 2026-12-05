@@ -42,21 +42,6 @@ function initializeDatabase() {
       }
     },
   );
-  db.run(
-    `
- ALTER TABLE notes
- ADD COLUMN coreThought TEXT
- `,
-    () => {},
-  );
-
-  db.run(
-    `
- ALTER TABLE notes
- ADD COLUMN inputMethod TEXT
- `,
-    () => {},
-  );
 }
 
 module.exports = initializeDatabase;
