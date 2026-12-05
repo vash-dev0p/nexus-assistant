@@ -34,9 +34,17 @@ Total: ${notes.length} notes`,
       const createdDate = note.createdAt.split("T")[0];
 
       await ctx.reply(
-        `📝 ${note.title}
+        `
+🧠 ${note.title}
 
- 📅 ${createdDate}`,
+💡 ${note.coreThought || note.title}
+
+📝 ${note.content}
+
+⌨️ ${note.inputMethod || "manual"}
+
+📅 ${createdDate}
+ `,
         {
           reply_markup: noteInlineKeyboard(note.id),
         },

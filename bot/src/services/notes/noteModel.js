@@ -6,13 +6,15 @@ function createNote(noteData) {
 
     title: noteData.title || "",
 
+    coreThought: noteData.coreThought || noteData.title || "",
+
     content: noteData.content || "",
 
-    category:
-      noteData.category || "personal",
+    inputMethod: noteData.inputMethod || "manual",
 
-    type:
-      noteData.type || "note",
+    category: noteData.category || "personal",
+
+    type: noteData.type || "note",
 
     createdAt: new Date(),
 

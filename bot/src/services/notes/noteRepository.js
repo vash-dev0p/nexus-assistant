@@ -4,20 +4,25 @@ function createNote(note) {
   db.run(
     `
     INSERT INTO notes (
-      userId,
-      title,
-      content,
-      category,
-      type,
-      createdAt,
-      updatedAt
-    )
-    VALUES (?, ?, ?, ?, ?, ?, ?)
+ userId,
+ title,
+ coreThought,
+ content,
+ inputMethod,
+ category,
+ type,
+ createdAt,
+ updatedAt
+)
+
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
     `,
     [
       note.userId,
       note.title,
+      note.coreThought,
       note.content,
+      note.inputMethod,
       note.category,
       note.type,
       note.createdAt.toISOString(),
@@ -25,16 +30,11 @@ function createNote(note) {
     ],
     (err) => {
       if (err) {
-        console.error(
-          "❌ Error saving note:",
-          err.message
-        );
+        console.error("❌ Error saving note:", err.message);
       } else {
-        console.log(
-          `✅ Note saved: ${note.title}`
-        );
+        console.log(`✅ Note saved: ${note.title}`);
       }
-    }
+    },
   );
 }
 
@@ -47,27 +47,19 @@ function getNotesByUserId(userId, callback) {
     [userId],
     (err, rows) => {
       if (err) {
-        console.error(
-          "❌ Error fetching notes:",
-          err.message
-        );
+        console.error("❌ Error fetching notes:", err.message);
 
         callback([]);
       } else {
-        console.log(
-          `✅ Notes found: ${rows.length}`
-        );
+        console.log(`✅ Notes found: ${rows.length}`);
 
         callback(rows);
       }
-    }
+    },
   );
 }
 
-function deleteNoteById(
-  noteId,
-  callback
-) {
+function deleteNoteById(noteId, callback) {
   db.run(
     `
     DELETE FROM notes
@@ -76,28 +68,19 @@ function deleteNoteById(
     [noteId],
     function (err) {
       if (err) {
-        console.error(
-          "❌ Error deleting note:",
-          err.message
-        );
+        console.error("❌ Error deleting note:", err.message);
 
         callback(false);
       } else {
-        console.log(
-          `✅ Note deleted: ${noteId}`
-        );
+        console.log(`✅ Note deleted: ${noteId}`);
 
         callback(true);
       }
-    }
+    },
   );
 }
 
-function updateNoteById(
-  noteId,
-  content,
-  callback
-) {
+function updateNoteById(noteId, content, callback) {
   db.run(
     `
     UPDATE notes
@@ -107,28 +90,18 @@ function updateNoteById(
       updatedAt = ?
     WHERE id = ?
     `,
-    [
-      content,
-      content,
-      new Date().toISOString(),
-      noteId,
-    ],
+    [content, content, new Date().toISOString(), noteId],
     function (err) {
       if (err) {
-        console.error(
-          "❌ Error updating note:",
-          err.message
-        );
+        console.error("❌ Error updating note:", err.message);
 
         callback(false);
       } else {
-        console.log(
-          `✅ Note updated: ${noteId}`
-        );
+        console.log(`✅ Note updated: ${noteId}`);
 
         callback(true);
       }
-    }
+    },
   );
 }
 

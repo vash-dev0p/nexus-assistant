@@ -51,9 +51,11 @@ bot.hears("❤️ Support Nexus", supportCommand);
 bot.hears("⚙️ Settings", settingsCommand);
 
 bot.hears("➕ Create Note", async (ctx) => {
-  noteCreationMode.add(ctx.from.id);
+  noteCreationMode.set(ctx.from.id, {
+    state: "title",
+  });
 
-  await ctx.reply("📝 Send note text.");
+  await ctx.reply("🧠 Send memory title.");
 });
 
 bot.hears("🗑 Delete Note", async (ctx) => {
@@ -181,25 +183,49 @@ bot.on("message:text", async (ctx) => {
     return;
   }
 
-  if (!noteCreationMode.has(ctx.from.id)) {
+  const creationData = noteCreationMode.get(ctx.from.id);
+
+  if (!creationData) {
     return;
   }
 
-  const noteText = ctx.message.text;
+  if (creationData.state === "title") {
+    noteCreationMode.set(ctx.from.id, {
+      state: "content",
 
-  addNote({
-    userId: ctx.from.id,
-    title: noteText,
-    content: noteText,
-    category: "personal",
-    type: "note",
-  });
+      title: ctx.message.text,
+    });
 
-  noteCreationMode.delete(ctx.from.id);
+    await ctx.reply("📝 Send memory content.");
 
-  await ctx.reply("✅ Note saved.");
+    return;
+  }
 
-  await notesCommand(ctx);
+  if (creationData.state === "content") {
+    addNote({
+      userId: ctx.from.id,
+
+      title: creationData.title,
+
+      coreThought: creationData.title,
+
+      content: ctx.message.text,
+
+      inputMethod: "manual",
+
+      category: "personal",
+
+      type: "memory-unit",
+    });
+
+    noteCreationMode.delete(ctx.from.id);
+
+    await ctx.reply("✅ Memory saved.");
+
+    await notesCommand(ctx);
+
+    return;
+  }
 });
 
 bot.start();
