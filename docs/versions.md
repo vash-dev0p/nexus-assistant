@@ -1,5 +1,13 @@
 # Versions
 
+## v0.6.2
+
+Memory Unit Display Patch
+
+Status: Validation in progress
+
+---
+
 ## v0.6.1
 
 Memory Foundation
