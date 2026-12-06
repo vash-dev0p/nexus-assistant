@@ -43,7 +43,7 @@ bot.command("about", aboutCommand);
 bot.hears("🏠 Home", startCommand);
 
 bot.hears("🤖 AI Assistant", aiCommand);
-bot.hears("📝 Notes", notesCommand);
+bot.hears("🧠 Memory", notesCommand);
 
 bot.hears("⚡ Automations", automationsCommand);
 bot.hears("👤 Profile", profileCommand);
@@ -51,7 +51,7 @@ bot.hears("👤 Profile", profileCommand);
 bot.hears("❤️ Support Nexus", supportCommand);
 bot.hears("⚙️ Settings", settingsCommand);
 
-bot.hears("➕ Create Note", async (ctx) => {
+bot.hears("➕ Create Memory", async (ctx) => {
   noteCreationMode.set(ctx.from.id, {
     state: "title",
   });
@@ -59,16 +59,16 @@ bot.hears("➕ Create Note", async (ctx) => {
   await ctx.reply("🧠 Send memory title.");
 });
 
-bot.hears("🗑 Delete Note", async (ctx) => {
+bot.hears("🗑 Delete Memory", async (ctx) => {
   noteDeleteMode.add(ctx.from.id);
 
-  await ctx.reply("🗑 Send note ID to delete.");
+  await ctx.reply("🗑 Send memory ID to delete.");
 });
 
-bot.hears("✏ Edit Note", async (ctx) => {
+bot.hears("✏ Edit Memory", async (ctx) => {
   noteEditMode.set(ctx.from.id, true);
 
-  await ctx.reply("✏ Send note ID to edit.");
+  await ctx.reply("✏ Send memory ID to edit.");
 });
 
 bot.hears("🇬🇧 English", async (ctx) => {
@@ -108,15 +108,15 @@ bot.callbackQuery(/^delete_/, async (ctx) => {
   deleteNote(noteId, async (success) => {
     if (success) {
       await ctx.answerCallbackQuery({
-        text: "✅ Note deleted",
+        text: "✅ Memory deleted",
       });
 
-      await ctx.editMessageText("🗑 Note deleted.");
+      await ctx.editMessageText("🗑 Memory deleted.");
 
       await notesCommand(ctx);
     } else {
       await ctx.answerCallbackQuery({
-        text: "❌ Note not found",
+        text: "❌ Memory not found",
       });
     }
   });
@@ -131,7 +131,7 @@ bot.callbackQuery(/^edit_/, async (ctx) => {
     text: "✏ Edit mode",
   });
 
-  await ctx.reply("✏ Send new note text.");
+  await ctx.reply("✏ Send new memory content.");
 });
 
 bot.callbackQuery(/^view_/, async (ctx) => {
@@ -176,11 +176,11 @@ bot.on("message:text", async (ctx) => {
       noteDeleteMode.delete(ctx.from.id);
 
       if (success) {
-        await ctx.reply("✅ Note deleted.");
+        await ctx.reply("✅ Memory deleted.");
 
         await notesCommand(ctx);
       } else {
-        await ctx.reply("❌ Note not found.");
+        await ctx.reply("❌ Memory not found.");
       }
     });
 
@@ -194,7 +194,7 @@ bot.on("message:text", async (ctx) => {
 
       noteEditMode.set(ctx.from.id, noteId);
 
-      await ctx.reply("✏ Send new note text.");
+      await ctx.reply("✏ Send new memory content.");
 
       return;
     }
@@ -207,11 +207,11 @@ bot.on("message:text", async (ctx) => {
       noteEditMode.delete(ctx.from.id);
 
       if (success) {
-        await ctx.reply("✅ Note updated.");
+        await ctx.reply("✅ Memory updated.");
 
         await notesCommand(ctx);
       } else {
-        await ctx.reply("❌ Note not found.");
+        await ctx.reply("❌ Memory not found.");
       }
     });
 
@@ -281,4 +281,4 @@ bot.on("message:text", async (ctx) => {
 
 bot.start();
 
-console.log("✅ Nexus Assistant v0.6.1 - Memory Foundation. 🚀");
+console.log("✅ Nexus Assistant v0.6.2 - Memory Unit Display Patch. 🚀");

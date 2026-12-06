@@ -1,7 +1,7 @@
 const { Keyboard } = require("grammy");
 
 const notesKeyboard = new Keyboard()
-  .text("➕ Create Note")
+  .text("➕ Create Memory")
   .row()
   .text("🏠 Home")
   .resized();
