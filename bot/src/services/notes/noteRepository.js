@@ -59,6 +59,24 @@ function getNotesByUserId(userId, callback) {
   );
 }
 
+function getNoteById(noteId, callback) {
+  db.get(
+    `
+    SELECT * FROM notes
+    WHERE id = ?
+    `,
+    [noteId],
+    (err, row) => {
+      if (err) {
+        console.error("❌ Error fetching note:", err.message);
+        callback(null);
+      } else {
+        callback(row);
+      }
+    },
+  );
+}
+
 function deleteNoteById(noteId, callback) {
   db.run(
     `
@@ -108,6 +126,7 @@ function updateNoteById(noteId, content, callback) {
 module.exports = {
   createNote,
   getNotesByUserId,
+  getNoteById,
   deleteNoteById,
   updateNoteById,
 };

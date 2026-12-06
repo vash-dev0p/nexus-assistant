@@ -33,13 +33,18 @@ Total: ${notes.length} notes`,
     for (const note of notes) {
       const createdDate = note.createdAt.split("T")[0];
 
+      const preview =
+        note.content.length > 120
+          ? note.content.slice(0, 120) + "..."
+          : note.content;
+
       await ctx.reply(
         `
 🧠 ${note.title}
 
 💡 ${note.coreThought || note.title}
 
-📝 ${note.content}
+📝 ${preview}
 
 ⌨️ ${note.inputMethod || "manual"}
 

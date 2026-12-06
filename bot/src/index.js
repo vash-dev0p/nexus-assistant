@@ -8,6 +8,7 @@ const {
   addNote,
   deleteNote,
   updateNote,
+  getSingleNote,
 } = require("./services/notes/noteService");
 
 const startCommand = require("./commands/start");
@@ -133,6 +134,40 @@ bot.callbackQuery(/^edit_/, async (ctx) => {
   await ctx.reply("✏ Send new note text.");
 });
 
+bot.callbackQuery(/^view_/, async (ctx) => {
+  const noteId = Number(ctx.callbackQuery.data.replace("view_", ""));
+
+  getSingleNote(noteId, async (note) => {
+    if (!note) {
+      await ctx.answerCallbackQuery({
+        text: "❌ Memory not found",
+      });
+
+      return;
+    }
+
+    const createdDate = note.createdAt.split("T")[0];
+
+    await ctx.reply(
+      `
+🧠 ${note.title}
+
+💡 ${note.coreThought || note.title}
+
+━━━━━━━━━━━━
+
+📝 ${note.content}
+
+━━━━━━━━━━━━
+
+⌨️ ${note.inputMethod || "manual"}
+
+📅 ${createdDate}
+`,
+    );
+  });
+});
+
 bot.on("message:text", async (ctx) => {
   if (noteDeleteMode.has(ctx.from.id)) {
     const noteId = Number(ctx.message.text);
@@ -190,6 +225,14 @@ bot.on("message:text", async (ctx) => {
   }
 
   if (creationData.state === "title") {
+    if (ctx.message.text.length > 100) {
+      await ctx.reply(
+        "❌ Memory title is too long.\n\nMaximum length: 100 characters.",
+      );
+
+      return;
+    }
+
     noteCreationMode.set(ctx.from.id, {
       state: "content",
 
@@ -202,6 +245,14 @@ bot.on("message:text", async (ctx) => {
   }
 
   if (creationData.state === "content") {
+    if (ctx.message.text.length > 2000) {
+      await ctx.reply(
+        "❌ Memory content is too long.\n\nMaximum length: 2000 characters.",
+      );
+
+      return;
+    }
+
     addNote({
       userId: ctx.from.id,
 

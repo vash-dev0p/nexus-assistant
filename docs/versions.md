@@ -1,5 +1,29 @@
 # Versions
 
+## v0.6.1
+
+Memory Foundation
+
+### Added
+
+- Memory Unit architecture
+- Core Thought field
+- Input Method field
+- Two-step memory creation
+- Updated Memory Unit card layout
+- Documentation for Nexus Memory vision
+
+### Database
+
+- Added coreThought column
+- Added inputMethod column
+
+### Status
+
+Released
+
+---
+
 ## v0.6.0 - Cloud Deployment Release
 
 Release date: 2026-11-23

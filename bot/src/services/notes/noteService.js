@@ -1,6 +1,7 @@
 const {
   createNote,
   getNotesByUserId,
+  getNoteById,
   deleteNoteById,
   updateNoteById,
 } = require("./noteRepository");
@@ -8,6 +9,10 @@ const {
 const {
   createNote: createNoteModel,
 } = require("./noteModel");
+
+function getSingleNote(noteId, callback) {
+  getNoteById(noteId, callback);
+}
 
 function addNote(noteData) {
   const note = createNoteModel(noteData);
@@ -46,6 +51,7 @@ function updateNote(
 module.exports = {
   addNote,
   getUserNotes,
+  getSingleNote,
   deleteNote,
   updateNote,
 };
