@@ -8,11 +8,13 @@ async function notesCommand(ctx) {
   getUserNotes(ctx.from.id, async (notes) => {
     if (notes.length === 0) {
       await ctx.reply(
-        `📝 Notes
+        `
+🧠 Memory
 
-No notes found.
+No memories found.
 
-Create your first note.`,
+Create your first memory.
+`,
         {
           reply_markup: notesKeyboard,
         },
@@ -22,9 +24,11 @@ Create your first note.`,
     }
 
     await ctx.reply(
-      `📝 Your Notes
+      `
+🧠 Your Memory Units
 
-Total: ${notes.length} notes`,
+Total: ${notes.length}
+`,
       {
         reply_markup: notesKeyboard,
       },
