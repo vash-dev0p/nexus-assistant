@@ -103,12 +103,11 @@ function updateNoteById(noteId, content, callback) {
     `
     UPDATE notes
     SET
-      title = ?,
       content = ?,
       updatedAt = ?
     WHERE id = ?
     `,
-    [content, content, new Date().toISOString(), noteId],
+    [content, new Date().toISOString(), noteId],
     function (err) {
       if (err) {
         console.error("❌ Error updating note:", err.message);
