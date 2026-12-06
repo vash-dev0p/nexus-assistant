@@ -1,7 +1,5 @@
 const mainKeyboard = require("../keyboards/mainKeyboard");
-const {
-  getOrCreateUser,
-} = require("../services/users/userService");
+const { getOrCreateUser } = require("../services/users/userService");
 
 async function startCommand(ctx) {
   getOrCreateUser(ctx.from);
@@ -14,7 +12,7 @@ Available modules:
 
 🤖 AI Assistant
 
-📝 Notes
+🧠 Memory
 
 ⚡ Automations
 
@@ -23,7 +21,7 @@ Available modules:
 Choose a section below:`,
     {
       reply_markup: mainKeyboard,
-    }
+    },
   );
 }
 
