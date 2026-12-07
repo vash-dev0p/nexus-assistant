@@ -43,23 +43,14 @@ Total: ${notes.length}
               .split("T")[0]
           : "Unknown";
 
-      const content = note.content || note.Content || "";
-
-      const preview =
-        content.length > 120 ? content.slice(0, 120) + "..." : content;
+      const title = note.title || "Untitled Memory";
 
       await ctx.reply(
         `
-🧠 ${note.title}
-
-💡 ${note.coreThought || note.title}
-
-📝 ${preview}
-
-⌨️ ${note.inputMethod || "manual"}
+🧠 ${title}
 
 📅 ${createdDate}
- `,
+`,
         {
           reply_markup: noteInlineKeyboard(note.id),
         },
