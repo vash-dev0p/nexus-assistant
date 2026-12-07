@@ -43,7 +43,7 @@ async function getNotesByUserId(userId, callback) {
       SELECT *
       FROM notes
       WHERE userId = $1
-      ORDER BY id DESC
+      ORDER BY id ASC
       `,
       [userId],
     );
