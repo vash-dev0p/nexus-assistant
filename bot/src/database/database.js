@@ -1,11 +1,17 @@
-const sqlite3 = require("sqlite3").verbose();
+const { Pool } = require("pg");
 
-const db = new sqlite3.Database("./nexus.db", (err) => {
-  if (err) {
-    console.error("❌ Database connection error:", err.message);
-  } else {
-    console.log("✅ Connected to SQLite database");
-  }
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
 });
 
-module.exports = db;
+pool
+  .connect()
+  .then((client) => {
+    console.log("✅ Connected to PostgreSQL");
+    client.release();
+  })
+  .catch((err) => {
+    console.error("❌ PostgreSQL connection error:", err.message);
+  });
+
+module.exports = pool;
