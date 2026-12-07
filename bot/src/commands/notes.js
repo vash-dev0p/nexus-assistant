@@ -35,12 +35,18 @@ Total: ${notes.length}
     );
 
     for (const note of notes) {
-      const createdDate = note.createdAt.split("T")[0];
+      console.log("NOTE FROM POSTGRES:", note);
+      const createdDate =
+        note.createdAt || note.createdat
+          ? new Date(note.createdAt || note.createdat)
+              .toISOString()
+              .split("T")[0]
+          : "Unknown";
+
+      const content = note.content || note.Content || "";
 
       const preview =
-        note.content.length > 120
-          ? note.content.slice(0, 120) + "..."
-          : note.content;
+        content.length > 120 ? content.slice(0, 120) + "..." : content;
 
       await ctx.reply(
         `
