@@ -138,6 +138,7 @@ bot.callbackQuery(/^view_/, async (ctx) => {
   const noteId = Number(ctx.callbackQuery.data.replace("view_", ""));
 
   getSingleNote(noteId, async (note) => {
+    console.log("VIEW NOTE:", note);
     if (!note) {
       await ctx.answerCallbackQuery({
         text: "❌ Memory not found",
@@ -146,13 +147,16 @@ bot.callbackQuery(/^view_/, async (ctx) => {
       return;
     }
 
-    const createdDate = note.createdAt.split("T")[0];
+    const createdDate =
+      note.createdAt || note.createdat
+        ? new Date(note.createdAt || note.createdat).toISOString().split("T")[0]
+        : "Unknown";
 
     await ctx.reply(
       `
 🧠 ${note.title}
 
-💡 ${note.coreThought || note.title}
+💡 ${note.coreThought || note.corethought || note.title}
 
 ━━━━━━━━━━━━
 
@@ -160,7 +164,7 @@ bot.callbackQuery(/^view_/, async (ctx) => {
 
 ━━━━━━━━━━━━
 
-⌨️ ${note.inputMethod || "manual"}
+⌨️ ${note.inputMethod || note.inputmethod || "manual"}
 
 📅 ${createdDate}
 `,
