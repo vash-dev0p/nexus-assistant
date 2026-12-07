@@ -1,125 +1,114 @@
 const db = require("../../database/database");
 
-function createNote(note) {
-  db.run(
-    `
-    INSERT INTO notes (
- userId,
- title,
- coreThought,
- content,
- inputMethod,
- category,
- type,
- createdAt,
- updatedAt
-)
+async function createNote(note) {
+  try {
+    await db.query(
+      `
+      INSERT INTO notes (
+        userId,
+        title,
+        coreThought,
+        content,
+        inputMethod,
+        category,
+        type,
+        createdAt,
+        updatedAt
+      )
+      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)
+      `,
+      [
+        note.userId,
+        note.title,
+        note.coreThought,
+        note.content,
+        note.inputMethod,
+        note.category,
+        note.type,
+        note.createdAt,
+        note.updatedAt,
+      ],
+    );
 
-VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-    `,
-    [
-      note.userId,
-      note.title,
-      note.coreThought,
-      note.content,
-      note.inputMethod,
-      note.category,
-      note.type,
-      note.createdAt.toISOString(),
-      note.updatedAt.toISOString(),
-    ],
-    (err) => {
-      if (err) {
-        console.error("❌ Error saving note:", err.message);
-      } else {
-        console.log(`✅ Note saved: ${note.title}`);
-      }
-    },
-  );
+    console.log(`✅ Note saved: ${note.title}`);
+  } catch (err) {
+    console.error("❌ Error saving note:", err.message);
+  }
 }
 
-function getNotesByUserId(userId, callback) {
-  db.all(
-    `
-    SELECT * FROM notes
-    WHERE userId = ?
-    `,
-    [userId],
-    (err, rows) => {
-      if (err) {
-        console.error("❌ Error fetching notes:", err.message);
+async function getNotesByUserId(userId, callback) {
+  try {
+    const result = await db.query(
+      `
+      SELECT *
+      FROM notes
+      WHERE userId = $1
+      ORDER BY id DESC
+      `,
+      [userId],
+    );
 
-        callback([]);
-      } else {
-        console.log(`✅ Notes found: ${rows.length}`);
-
-        callback(rows);
-      }
-    },
-  );
+    callback(result.rows);
+  } catch (err) {
+    console.error("❌ Error fetching notes:", err.message);
+    callback([]);
+  }
 }
 
-function getNoteById(noteId, callback) {
-  db.get(
-    `
-    SELECT * FROM notes
-    WHERE id = ?
-    `,
-    [noteId],
-    (err, row) => {
-      if (err) {
-        console.error("❌ Error fetching note:", err.message);
-        callback(null);
-      } else {
-        callback(row);
-      }
-    },
-  );
+async function getNoteById(noteId, callback) {
+  try {
+    const result = await db.query(
+      `
+      SELECT *
+      FROM notes
+      WHERE id = $1
+      `,
+      [noteId],
+    );
+
+    callback(result.rows[0] || null);
+  } catch (err) {
+    console.error("❌ Error fetching note:", err.message);
+    callback(null);
+  }
 }
 
-function deleteNoteById(noteId, callback) {
-  db.run(
-    `
-    DELETE FROM notes
-    WHERE id = ?
-    `,
-    [noteId],
-    function (err) {
-      if (err) {
-        console.error("❌ Error deleting note:", err.message);
+async function deleteNoteById(noteId, callback) {
+  try {
+    await db.query(
+      `
+      DELETE FROM notes
+      WHERE id = $1
+      `,
+      [noteId],
+    );
 
-        callback(false);
-      } else {
-        console.log(`✅ Note deleted: ${noteId}`);
-
-        callback(true);
-      }
-    },
-  );
+    console.log(`✅ Note deleted: ${noteId}`);
+    callback(true);
+  } catch (err) {
+    console.error("❌ Error deleting note:", err.message);
+    callback(false);
+  }
 }
 
-function updateNoteById(noteId, content, callback) {
-  db.run(
-    `
-    UPDATE notes
-    SET
-      content = ?,
-      updatedAt = ?
-    WHERE id = ?
-    `,
-    [content, new Date().toISOString(), noteId],
-    function (err) {
-      if (err) {
-        console.error("❌ Error updating note:", err.message);
+async function updateNoteById(noteId, content, callback) {
+  try {
+    await db.query(
+      `
+      UPDATE notes
+      SET content = $1,
+          updatedAt = $2
+      WHERE id = $3
+      `,
+      [content, new Date(), noteId],
+    );
 
-        callback(false);
-      } else {
-        console.log(`✅ Note updated: ${noteId}`);
-
-        callback(true);
-      }
-    },
-  );
+    console.log(`✅ Note updated: ${noteId}`);
+    callback(true);
+  } catch (err) {
+    console.error("❌ Error updating note:", err.message);
+    callback(false);
+  }
 }
 
 module.exports = {

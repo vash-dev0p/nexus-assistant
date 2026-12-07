@@ -1,49 +1,40 @@
 const db = require("./database");
 
-function initializeDatabase() {
-  db.run(
-    `
-    CREATE TABLE IF NOT EXISTS users (
-      id INTEGER PRIMARY KEY,
-      username TEXT,
-      language TEXT,
-      subscription TEXT,
-      nxCredits INTEGER,
-      registrationDate TEXT,
-      lastActivity TEXT
-    )
-  `,
-    (err) => {
-      if (err) {
-        console.error("❌ Error creating users table:", err.message);
-      } else {
-        console.log("✅ Users table ready");
-      }
-    },
-  );
-  db.run(
-    `
-    CREATE TABLE IF NOT EXISTS notes (
- id INTEGER PRIMARY KEY AUTOINCREMENT,
- userId INTEGER,
- title TEXT,
- coreThought TEXT,
- content TEXT,
- inputMethod TEXT,
- category TEXT,
- type TEXT,
- createdAt TEXT,
- updatedAt TEXT
-)
-  `,
-    (err) => {
-      if (err) {
-        console.error("❌ Error creating notes table:", err.message);
-      } else {
-        console.log("✅ Notes table ready");
-      }
-    },
-  );
+async function initializeDatabase() {
+  try {
+    await db.query(`
+      CREATE TABLE IF NOT EXISTS users (
+        id BIGINT PRIMARY KEY,
+        username TEXT,
+        language TEXT,
+        subscription TEXT,
+        nxCredits INTEGER,
+        registrationDate TIMESTAMP,
+        lastActivity TIMESTAMP
+      )
+    `);
+
+    console.log("✅ Users table ready");
+
+    await db.query(`
+      CREATE TABLE IF NOT EXISTS notes (
+        id SERIAL PRIMARY KEY,
+        userId BIGINT,
+        title TEXT,
+        coreThought TEXT,
+        content TEXT,
+        inputMethod TEXT,
+        category TEXT,
+        type TEXT,
+        createdAt TIMESTAMP,
+        updatedAt TIMESTAMP
+      )
+    `);
+
+    console.log("✅ Notes table ready");
+  } catch (err) {
+    console.error("❌ Database initialization error:", err.message);
+  }
 }
 
 module.exports = initializeDatabase;

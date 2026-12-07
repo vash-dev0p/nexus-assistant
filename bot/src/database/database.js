@@ -11,7 +11,8 @@ pool
     client.release();
   })
   .catch((err) => {
-    console.error("❌ PostgreSQL connection error:", err.message);
+    console.error("❌ PostgreSQL connection error:");
+    console.error(err);
   });
 
 module.exports = pool;
