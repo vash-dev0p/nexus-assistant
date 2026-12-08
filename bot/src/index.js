@@ -179,6 +179,42 @@ ${note.content}
   });
 });
 
+bot.callbackQuery(/^back_/, async (ctx) => {
+
+  const noteId = Number(
+    ctx.callbackQuery.data.replace("back_", "")
+  );
+
+  getSingleNote(noteId, async (note) => {
+
+    if (!note) {
+      return;
+    }
+
+    const createdDate =
+      note.createdAt || note.createdat
+        ? new Date(
+            note.createdAt || note.createdat
+          )
+            .toISOString()
+            .split("T")[0]
+        : "Unknown";
+
+    await ctx.editMessageText(
+`
+🧠 ${note.title}
+
+📅 ${createdDate}
+`,
+      {
+        reply_markup: noteInlineKeyboard(note.id),
+      }
+    );
+
+  });
+
+});
+
 bot.on("message:text", async (ctx) => {
   if (noteDeleteMode.has(ctx.from.id)) {
     const noteId = Number(ctx.message.text);
