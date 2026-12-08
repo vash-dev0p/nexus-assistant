@@ -2,6 +2,8 @@ require("dotenv").config();
 
 const { Bot } = require("grammy");
 
+const viewNoteKeyboard = require("./keyboards/viewNoteKeyboard");
+
 const initializeDatabase = require("./database/initDatabase");
 
 const {
@@ -152,22 +154,27 @@ bot.callbackQuery(/^view_/, async (ctx) => {
         ? new Date(note.createdAt || note.createdat).toISOString().split("T")[0]
         : "Unknown";
 
-    await ctx.reply(
+    
+
+    await ctx.editMessageText(
       `
 🧠 ${note.title}
 
 💡 ${note.coreThought || note.corethought || note.title}
 
-━━━━━━━━━━━━
+📝 Memory
 
-📝 ${note.content}
+${note.content}
 
-━━━━━━━━━━━━
+📌 Context
 
 ⌨️ ${note.inputMethod || note.inputmethod || "manual"}
 
 📅 ${createdDate}
 `,
+      {
+        reply_markup: viewNoteKeyboard(note.id),
+      },
     );
   });
 });
