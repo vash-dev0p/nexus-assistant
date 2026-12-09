@@ -4,6 +4,8 @@ const { Bot } = require("grammy");
 
 const viewNoteKeyboard = require("./keyboards/viewNoteKeyboard");
 
+const noteInlineKeyboard = require("./keyboards/noteInlineKeyboard");
+
 const initializeDatabase = require("./database/initDatabase");
 
 const {
