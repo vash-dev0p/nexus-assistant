@@ -154,15 +154,17 @@ bot.callbackQuery(/^view_/, async (ctx) => {
         ? new Date(note.createdAt || note.createdat).toISOString().split("T")[0]
         : "Unknown";
 
-    
+    const title = note.title || "";
 
-    await ctx.editMessageText(
-      `
-🧠 ${note.title}
+    const coreThought = note.coreThought || note.corethought || "";
 
-💡 ${note.coreThought || note.corethought || note.title}
+    let memoryText = `🧠 ${title}\n\n`;
 
-📝 Memory
+    if (coreThought && coreThought !== title) {
+      memoryText += `💡 ${coreThought}\n\n`;
+    }
+
+    memoryText += `📝 Memory
 
 ${note.content}
 
@@ -170,49 +172,38 @@ ${note.content}
 
 ⌨️ ${note.inputMethod || note.inputmethod || "manual"}
 
-📅 ${createdDate}
-`,
-      {
-        reply_markup: viewNoteKeyboard(note.id),
-      },
-    );
+📅 ${createdDate}`;
+
+    await ctx.editMessageText(memoryText, {
+      reply_markup: viewNoteKeyboard(note.id),
+    });
   });
 });
 
 bot.callbackQuery(/^back_/, async (ctx) => {
-
-  const noteId = Number(
-    ctx.callbackQuery.data.replace("back_", "")
-  );
+  const noteId = Number(ctx.callbackQuery.data.replace("back_", ""));
 
   getSingleNote(noteId, async (note) => {
-
     if (!note) {
       return;
     }
 
     const createdDate =
       note.createdAt || note.createdat
-        ? new Date(
-            note.createdAt || note.createdat
-          )
-            .toISOString()
-            .split("T")[0]
+        ? new Date(note.createdAt || note.createdat).toISOString().split("T")[0]
         : "Unknown";
 
     await ctx.editMessageText(
-`
+      `
 🧠 ${note.title}
 
 📅 ${createdDate}
 `,
       {
         reply_markup: noteInlineKeyboard(note.id),
-      }
+      },
     );
-
   });
-
 });
 
 bot.on("message:text", async (ctx) => {
