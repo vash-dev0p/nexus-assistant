@@ -2,10 +2,12 @@ const { InlineKeyboard } = require("grammy");
 
 function viewNoteKeyboard(noteId) {
   return new InlineKeyboard()
-    .text("✏ Edit", `edit_${noteId}`)
-    .text("🗑 Delete", `delete_${noteId}`)
+    .text("⬅ Prev", `prev_${noteId}`)
+    .text("📚 List", `back_${noteId}`)
+    .text("Next ➡", `next_${noteId}`)
     .row()
-    .text("📚 List", `back_${noteId}`);
+    .text("✏ Edit", `edit_${noteId}`)
+    .text("🗑 Delete", `delete_${noteId}`);
 }
 
 module.exports = viewNoteKeyboard;
