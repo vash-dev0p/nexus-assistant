@@ -73,6 +73,48 @@ async function getNoteById(noteId, callback) {
   }
 }
 
+async function getPreviousNoteById(noteId, callback) {
+  try {
+    const result = await db.query(
+      `
+      SELECT *
+      FROM notes
+      WHERE id < $1
+      ORDER BY id DESC
+      LIMIT 1
+      `,
+      [noteId],
+    );
+
+    callback(result.rows[0] || null);
+  } catch (err) {
+    console.error("❌ Error fetching previous note:", err.message);
+
+    callback(null);
+  }
+}
+
+async function getNextNoteById(noteId, callback) {
+  try {
+    const result = await db.query(
+      `
+      SELECT *
+      FROM notes
+      WHERE id > $1
+      ORDER BY id ASC
+      LIMIT 1
+      `,
+      [noteId],
+    );
+
+    callback(result.rows[0] || null);
+  } catch (err) {
+    console.error("❌ Error fetching next note:", err.message);
+
+    callback(null);
+  }
+}
+
 async function deleteNoteById(noteId, callback) {
   try {
     await db.query(
@@ -115,6 +157,8 @@ module.exports = {
   createNote,
   getNotesByUserId,
   getNoteById,
+  getPreviousNoteById,
+  getNextNoteById,
   deleteNoteById,
   updateNoteById,
 };

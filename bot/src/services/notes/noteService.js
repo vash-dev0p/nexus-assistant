@@ -2,16 +2,24 @@ const {
   createNote,
   getNotesByUserId,
   getNoteById,
+  getPreviousNoteById,
+  getNextNoteById,
   deleteNoteById,
   updateNoteById,
 } = require("./noteRepository");
 
-const {
-  createNote: createNoteModel,
-} = require("./noteModel");
+const { createNote: createNoteModel } = require("./noteModel");
 
 function getSingleNote(noteId, callback) {
   getNoteById(noteId, callback);
+}
+
+function getPreviousNote(noteId, callback) {
+  getPreviousNoteById(noteId, callback);
+}
+
+function getNextNote(noteId, callback) {
+  getNextNoteById(noteId, callback);
 }
 
 function addNote(noteData) {
@@ -26,32 +34,20 @@ function getUserNotes(userId, callback) {
   getNotesByUserId(userId, callback);
 }
 
-function deleteNote(
-  noteId,
-  callback
-) {
-  deleteNoteById(
-    noteId,
-    callback
-  );
+function deleteNote(noteId, callback) {
+  deleteNoteById(noteId, callback);
 }
 
-function updateNote(
-  noteId,
-  content,
-  callback
-) {
-  updateNoteById(
-    noteId,
-    content,
-    callback
-  );
+function updateNote(noteId, content, callback) {
+  updateNoteById(noteId, content, callback);
 }
 
 module.exports = {
   addNote,
   getUserNotes,
   getSingleNote,
+  getPreviousNote,
+  getNextNote,
   deleteNote,
   updateNote,
 };

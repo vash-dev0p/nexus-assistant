@@ -11,6 +11,8 @@ const {
   deleteNote,
   updateNote,
   getSingleNote,
+  getPreviousNote,
+  getNextNote,
 } = require("./services/notes/noteService");
 
 const startCommand = require("./commands/start");
@@ -158,6 +160,11 @@ bot.callbackQuery(/^view_/, async (ctx) => {
 
     const coreThought = note.coreThought || note.corethought || "";
 
+    const inputMethod = note.inputMethod || note.inputmethod || "manual";
+
+    const inputMethodLabel =
+      inputMethod === "manual" ? "✍️ Manual Entry" : inputMethod;
+
     let memoryText = `🧠 ${title}\n\n`;
 
     if (coreThought && coreThought !== title) {
@@ -170,7 +177,7 @@ ${note.content}
 
 📌 Context
 
-⌨️ ${note.inputMethod || note.inputmethod || "manual"}
+${inputMethodLabel}
 
 📅 ${createdDate}`;
 
@@ -203,6 +210,102 @@ bot.callbackQuery(/^back_/, async (ctx) => {
         reply_markup: noteInlineKeyboard(note.id),
       },
     );
+  });
+});
+
+bot.callbackQuery(/^prev_/, async (ctx) => {
+  const noteId = Number(ctx.callbackQuery.data.replace("prev_", ""));
+
+  getPreviousNote(noteId, async (note) => {
+    if (!note) {
+      await ctx.answerCallbackQuery({
+        text: "No previous memory",
+      });
+
+      return;
+    }
+
+    const createdDate =
+      note.createdAt || note.createdat
+        ? new Date(note.createdAt || note.createdat).toISOString().split("T")[0]
+        : "Unknown";
+
+    const title = note.title || "";
+
+    const coreThought = note.coreThought || note.corethought || "";
+
+    const inputMethod = note.inputMethod || note.inputmethod || "manual";
+
+    const inputMethodLabel =
+      inputMethod === "manual" ? "✍️ Manual Entry" : inputMethod;
+
+    let memoryText = `🧠 ${title}\n\n`;
+
+    if (coreThought && coreThought !== title) {
+      memoryText += `💡 ${coreThought}\n\n`;
+    }
+
+    memoryText += `📝 Memory
+
+${note.content}
+
+📌 Context
+
+${inputMethodLabel}
+
+📅 ${createdDate}`;
+
+    await ctx.editMessageText(memoryText, {
+      reply_markup: viewNoteKeyboard(note.id),
+    });
+  });
+});
+
+bot.callbackQuery(/^next_/, async (ctx) => {
+  const noteId = Number(ctx.callbackQuery.data.replace("next_", ""));
+
+  getNextNote(noteId, async (note) => {
+    if (!note) {
+      await ctx.answerCallbackQuery({
+        text: "No next memory",
+      });
+
+      return;
+    }
+
+    const createdDate =
+      note.createdAt || note.createdat
+        ? new Date(note.createdAt || note.createdat).toISOString().split("T")[0]
+        : "Unknown";
+
+    const title = note.title || "";
+
+    const coreThought = note.coreThought || note.corethought || "";
+
+    const inputMethod = note.inputMethod || note.inputmethod || "manual";
+
+    const inputMethodLabel =
+      inputMethod === "manual" ? "✍️ Manual Entry" : inputMethod;
+
+    let memoryText = `🧠 ${title}\n\n`;
+
+    if (coreThought && coreThought !== title) {
+      memoryText += `💡 ${coreThought}\n\n`;
+    }
+
+    memoryText += `📝 Memory
+
+${note.content}
+
+📌 Context
+
+${inputMethodLabel}
+
+📅 ${createdDate}`;
+
+    await ctx.editMessageText(memoryText, {
+      reply_markup: viewNoteKeyboard(note.id),
+    });
   });
 });
 
