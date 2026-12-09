@@ -5,7 +5,7 @@ function viewNoteKeyboard(noteId) {
     .text("✏ Edit", `edit_${noteId}`)
     .text("🗑 Delete", `delete_${noteId}`)
     .row()
-    .text("⬅ Back", `back_${noteId}`);
+    .text("📚 List", `back_${noteId}`);
 }
 
 module.exports = viewNoteKeyboard;
