@@ -15,6 +15,7 @@ const {
   getSingleNote,
   getPreviousNote,
   getNextNote,
+  getUserNotes,
 } = require("./services/notes/noteService");
 
 const startCommand = require("./commands/start");
@@ -27,6 +28,10 @@ const automationsCommand = require("./commands/automations");
 const profileCommand = require("./commands/profile");
 const supportCommand = require("./commands/support");
 const settingsCommand = require("./commands/settings");
+
+const renderNotesList = require("./services/notes/renderNotesList");
+
+const memoryBrowserKeyboard = require("./keyboards/memoryBrowserKeyboard");
 
 const { updateLanguage } = require("./services/users/userRepository");
 
@@ -190,28 +195,10 @@ ${inputMethodLabel}
 });
 
 bot.callbackQuery(/^back_/, async (ctx) => {
-  const noteId = Number(ctx.callbackQuery.data.replace("back_", ""));
-
-  getSingleNote(noteId, async (note) => {
-    if (!note) {
-      return;
-    }
-
-    const createdDate =
-      note.createdAt || note.createdat
-        ? new Date(note.createdAt || note.createdat).toISOString().split("T")[0]
-        : "Unknown";
-
-    await ctx.editMessageText(
-      `
-🧠 ${note.title}
-
-📅 ${createdDate}
-`,
-      {
-        reply_markup: noteInlineKeyboard(note.id),
-      },
-    );
+  getUserNotes(ctx.from.id, async (notes) => {
+    await ctx.editMessageText(renderNotesList(notes), {
+      reply_markup: memoryBrowserKeyboard(notes),
+    });
   });
 });
 
