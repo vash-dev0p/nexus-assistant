@@ -4,6 +4,10 @@ const notesKeyboard = require("../keyboards/notesKeyboard");
 
 const noteInlineKeyboard = require("../keyboards/noteInlineKeyboard");
 
+const renderNotesList = require("../services/notes/renderNotesList");
+
+const memoryBrowserKeyboard = require("../keyboards/memoryBrowserKeyboard");
+
 async function notesCommand(ctx) {
   getUserNotes(ctx.from.id, async (notes) => {
     if (notes.length === 0) {
@@ -23,39 +27,9 @@ Create your first memory.
       return;
     }
 
-    await ctx.reply(
-      `
-🧠 Your Memory Units
-
-Total: ${notes.length}
-`,
-      {
-        reply_markup: notesKeyboard,
-      },
-    );
-
-    for (const note of notes) {
-      console.log("NOTE FROM POSTGRES:", note);
-      const createdDate =
-        note.createdAt || note.createdat
-          ? new Date(note.createdAt || note.createdat)
-              .toISOString()
-              .split("T")[0]
-          : "Unknown";
-
-      const title = note.title || "Untitled Memory";
-
-      await ctx.reply(
-        `
-🧠 ${title}
-
-📅 ${createdDate}
-`,
-        {
-          reply_markup: noteInlineKeyboard(note.id),
-        },
-      );
-    }
+    await ctx.reply(renderNotesList(notes), {
+      reply_markup: memoryBrowserKeyboard(notes),
+    });
   });
 }
 
