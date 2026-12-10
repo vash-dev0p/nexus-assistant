@@ -1,11 +1,13 @@
 function renderNotesList(notes) {
-  let text = `🧠 Your Memory Units\n\n`;
+  let text = `🧠 Memory Library\n\n`;
 
-  text += `Total: ${notes.length}\n\n`;
+  text += `📚 Total Memories: ${notes.length}\n\n`;
 
   notes.forEach((note, index) => {
     text += `${index + 1}. ${note.title}\n`;
   });
+
+  text += `\n👇 Select a memory`;
 
   return text;
 }
