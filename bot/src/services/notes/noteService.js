@@ -6,6 +6,7 @@ const {
   getNextNoteById,
   deleteNoteById,
   updateNoteById,
+  getNotePosition,
 } = require("./noteRepository");
 
 const { createNote: createNoteModel } = require("./noteModel");
@@ -42,6 +43,10 @@ function updateNote(noteId, content, callback) {
   updateNoteById(noteId, content, callback);
 }
 
+function getMemoryPosition(noteId, userId, callback) {
+  getNotePosition(noteId, userId, callback);
+}
+
 module.exports = {
   addNote,
   getUserNotes,
@@ -50,4 +55,5 @@ module.exports = {
   getNextNote,
   deleteNote,
   updateNote,
+  getMemoryPosition,
 };

@@ -153,6 +153,37 @@ async function updateNoteById(noteId, content, callback) {
   }
 }
 
+async function getNotePosition(noteId, userId, callback) {
+  try {
+    const result = await db.query(
+      `
+      SELECT id
+      FROM notes
+      WHERE userId = $1
+      ORDER BY id ASC
+      `,
+      [userId],
+    );
+
+    const notes = result.rows;
+
+    const position =
+      notes.findIndex((note) => Number(note.id) === Number(noteId)) + 1;
+
+    callback({
+      current: position,
+      total: notes.length,
+    });
+  } catch (err) {
+    console.error("❌ Error getting note position:", err.message);
+
+    callback({
+      current: 0,
+      total: 0,
+    });
+  }
+}
+
 module.exports = {
   createNote,
   getNotesByUserId,
@@ -161,4 +192,5 @@ module.exports = {
   getNextNoteById,
   deleteNoteById,
   updateNoteById,
+  getNotePosition,
 };

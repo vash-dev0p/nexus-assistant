@@ -16,6 +16,7 @@ const {
   getPreviousNote,
   getNextNote,
   getUserNotes,
+  getMemoryPosition,
 } = require("./services/notes/noteService");
 
 const startCommand = require("./commands/start");
@@ -188,9 +189,15 @@ ${inputMethodLabel}
 
 📅 ${createdDate}`;
 
-    await ctx.editMessageText(memoryText, {
-      reply_markup: viewNoteKeyboard(note.id),
+    getMemoryPosition(note.id, note.userId || note.userid, async (position) => {
+      memoryText += `\n\n📖 ${position.current} / ${position.total}`;
+
+      await ctx.editMessageText(memoryText, {
+        reply_markup: viewNoteKeyboard(note.id),
+      });
     });
+
+    return;
   });
 });
 
