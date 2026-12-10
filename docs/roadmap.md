@@ -45,38 +45,55 @@ Memory Foundation
 ---
 
 ### v0.7.0
-Telegram Mini App
+Memory Search Engine
 
-- Dashboard
-- Memory Units
-- Profile
-- Settings
+- Search Memory by Title
+- Search Memory by Memory Number
+- Search Memory by Keywords
+- Search Results Navigation
+- Reader Integration
 
 ---
 
-## 🔮 Planned
-
 ### v0.8.0
-Voice Memory
+Memory Timeline
 
-- Voice Capture
-- Audio Attachments
-- Speech-to-Text
+- Memory History View
+- Timeline Navigation
+- Chronological Memory Browsing
+- Open Memory from Timeline
+- Recent Memories View
+
+---
 
 ### v0.9.0
 AI Memory Assistant
 
-- AI Titles
-- Core Thought Generation
-- Memory Search
+- AI Memory Search
+- Semantic Search
 - Memory Recall
+- Context Discovery
+- Related Memory Suggestions
+
+---
 
 ### v1.0.0
-Nexus Memory Platform
+Memory Automations
 
-- Memory Books
-- Memory Units
-- Memory Calendar
-- Memory Map
-- Shared Memories
-- Personal Knowledge System
+- Automatic Categorization
+- Memory Linking
+- Smart Reminders
+- Memory Collections
+- Automated Workflows
+
+---
+
+### v1.1.0
+Telegram Mini App
+
+- Memory Library Dashboard
+- Search Interface
+- Timeline Interface
+- Reader Interface
+- AI Assistant Interface
+- Mobile First UX

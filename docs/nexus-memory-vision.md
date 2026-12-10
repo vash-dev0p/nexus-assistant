@@ -2,7 +2,7 @@
 
 ## Mission
 
-Nexus Memory is a personal memory platform designed to help people capture, organize, search, understand and recall their experiences, ideas and knowledge.
+Nexus Memory is a personal memory platform designed to help people capture, organize, search, rediscover, understand and recall their experiences, ideas and knowledge.
 
 Unlike traditional note-taking applications, Nexus Memory focuses on preserving context around human thoughts and memories.
 
@@ -17,6 +17,74 @@ Nexus Memory stores Memory Units.
 A Memory Unit represents a structured piece of human memory together with its context.
 
 ---
+
+## Memory Interaction Modes
+
+Nexus Memory supports two primary ways of interacting with personal memories.
+
+### Search Mode
+
+Used when the user knows what they are looking for.
+
+Examples:
+
+- Find a specific idea
+- Locate a memory by title
+- Search by keyword
+- Search by memory number
+- Search by concept or topic
+
+Flow:
+
+Memory Library
+→ Search Memory
+→ Reader
+
+### Timeline Mode
+
+Used when the user wants to rediscover past experiences and ideas.
+
+Examples:
+
+- Browse memories from past days
+- Explore old ideas
+- Revisit forgotten thoughts
+- Reflect on personal growth
+
+Flow:
+
+Memory Library
+→ Memory Timeline
+→ Reader
+
+These two modes form the foundation of the Nexus Memory experience.
+
+People interact with memory in two fundamentally different ways.
+
+Sometimes they know what they are looking for.
+
+Sometimes they do not know what they are looking for until they see it again.
+
+Nexus Memory is designed to support both experiences.
+
+Search helps users find what they know.
+
+Timeline helps users discover what they forgot.
+
+## Memory Library
+
+Memory Library serves as the main entry point into the user's personal memory space.
+
+The Library itself is not intended to display all Memory Units.
+
+Instead, it acts as a navigation hub for:
+
+- Search Memory
+- Memory Timeline
+- Memory Creation
+- Future AI Memory features
+
+This approach allows Nexus Memory to scale from a handful of memories to thousands of Memory Units without overwhelming the user.
 
 ## Future Capabilities
 
@@ -53,6 +121,9 @@ Users will be able to request:
 - Collections of ideas
 - AI summaries of years of memories
 - Context-aware memory timelines
+- Browsing personal memory timelines
+- Discovering forgotten ideas
+- Exploring memories by historical periods
 
 ---
 

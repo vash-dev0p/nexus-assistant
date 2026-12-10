@@ -1,10 +1,120 @@
 # Versions
 
+## v1.1.0
+
+Telegram Mini App
+
+Status: Planned
+
+### Planned
+
+- Memory Dashboard
+- Search Interface
+- Timeline Interface
+- Reader Interface
+- AI Interface
+- Mobile First UX
+
+---
+
+## v1.0.0
+
+Memory Automations
+
+Status: Planned
+
+### Planned
+
+- Smart Categorization
+- Auto Linking
+- Memory Collections
+- Automated Workflows
+
+---
+
+## v0.9.0
+
+AI Memory Assistant
+
+Status: Planned
+
+### Planned
+
+- AI Memory Search
+- Semantic Search
+- Memory Recall
+- Related Memory Suggestions
+
+---
+
+## v0.8.0
+
+Memory Timeline
+
+Status: Planned
+
+### Planned
+
+- Memory History
+- Timeline Navigation
+- Recent Memories
+- Open Memory from Timeline
+- Chronological Browsing
+
+---
+
+## v0.7.0
+
+Memory Search Engine
+
+Status: Planned
+
+### Planned
+
+- Search by Memory Number
+- Search by Title
+- Search by Keyword
+- Search Results Navigation
+- Reader Integration
+
+---
+
 ## v0.6.2
 
-Memory Unit Display Patch
+Memory Browser & Reader
 
-Status: Validation in progress
+Status: Released
+
+### Added
+
+- Memory Library screen
+- Memory Browser mode
+- Memory Reader mode
+- Reader navigation
+- Previous memory navigation
+- Next memory navigation
+- Browser ↔ Reader transition
+- Memory position tracking
+- Current/Total memory indicator
+- Reader action buttons
+- Memory Library redesign
+
+### UX Improvements
+
+- Memory Library introduced
+- Reader Mode introduced
+- Position awareness added (e.g. 2 / 3)
+- Improved memory browsing experience
+
+### Notes
+
+This release established the foundation for:
+
+- Memory Search
+- Memory Timeline
+- AI Memory Recall
+- Memory Automations
+- Future Mini App architecture
 
 ---
 
