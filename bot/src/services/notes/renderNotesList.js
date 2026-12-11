@@ -3,11 +3,13 @@ function renderNotesList(notes) {
 
   text += `📚 Total Memories: ${notes.length}\n\n`;
 
-  notes.forEach((note, index) => {
-    text += `${index + 1}. ${note.title}\n`;
-  });
+  const numbers = ["①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧", "⑨", "⑩"];
 
-  text += `\n👇 Select a memory`;
+  notes.forEach((note, index) => {
+    const number = numbers[index] || `${index + 1}.`;
+
+    text += `${number} ${note.title}\n`;
+  });
 
   return text;
 }

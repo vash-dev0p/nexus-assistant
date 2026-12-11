@@ -2,12 +2,6 @@ const { getUserNotes } = require("../services/notes/noteService");
 
 const notesKeyboard = require("../keyboards/notesKeyboard");
 
-const noteInlineKeyboard = require("../keyboards/noteInlineKeyboard");
-
-const renderNotesList = require("../services/notes/renderNotesList");
-
-const memoryBrowserKeyboard = require("../keyboards/memoryBrowserKeyboard");
-
 async function notesCommand(ctx) {
   getUserNotes(ctx.from.id, async (notes) => {
     if (notes.length === 0) {
@@ -27,9 +21,20 @@ Create your first memory.
       return;
     }
 
-    await ctx.reply(renderNotesList(notes), {
-      reply_markup: memoryBrowserKeyboard(notes),
-    });
+    await ctx.reply(
+      `
+🧠 Memory Library
+
+📚 Total Memories: ${notes.length}
+
+💡 Find memories instantly with Search.
+
+📜 Browse past ideas and thoughts with Timeline.
+`,
+      {
+        reply_markup: notesKeyboard,
+      },
+    );
   });
 }
 

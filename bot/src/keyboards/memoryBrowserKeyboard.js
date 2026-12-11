@@ -4,7 +4,7 @@ function memoryBrowserKeyboard(notes) {
   const keyboard = new InlineKeyboard();
 
   notes.forEach((note, index) => {
-    keyboard.text(`📖 ${index + 1}`, `view_${note.id}`).row();
+    keyboard.text(`📖 ${index + 1}`, `view_${note.id}`);
   });
 
   return keyboard;
