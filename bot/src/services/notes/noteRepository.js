@@ -184,6 +184,27 @@ async function getNotePosition(noteId, userId, callback) {
   }
 }
 
+async function searchNotesByTitle(userId, query, callback) {
+  try {
+    const result = await db.query(
+      `
+      SELECT *
+      FROM notes
+      WHERE userId = $1
+      AND title ILIKE $2
+      ORDER BY id ASC
+      `,
+      [userId, `%${query}%`],
+    );
+
+    callback(result.rows);
+  } catch (err) {
+    console.error("❌ Error searching notes:", err.message);
+
+    callback([]);
+  }
+}
+
 module.exports = {
   createNote,
   getNotesByUserId,
@@ -193,4 +214,5 @@ module.exports = {
   deleteNoteById,
   updateNoteById,
   getNotePosition,
+  searchNotesByTitle,
 };

@@ -3,13 +3,9 @@ function renderNotesList(notes) {
 
   text += `📚 Total Memories: ${notes.length}\n\n`;
 
-  const numbers = ["①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧", "⑨", "⑩"];
+  text += `💡 Search by title, keyword, idea or memory number.\n\n`;
 
-  notes.forEach((note, index) => {
-    const number = numbers[index] || `${index + 1}.`;
-
-    text += `${number} ${note.title}\n`;
-  });
+  text += `📜 Explore your past memories through Timeline.`;
 
   return text;
 }

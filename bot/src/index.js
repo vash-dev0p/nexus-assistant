@@ -17,6 +17,7 @@ const {
   getNextNote,
   getUserNotes,
   getMemoryPosition,
+  searchMemory,
 } = require("./services/notes/noteService");
 
 const startCommand = require("./commands/start");
@@ -44,6 +45,8 @@ const noteEditMode = require("./services/notes/editModeStore");
 
 const noteCreationMode = require("./services/notes/notesStore");
 
+const searchModeStore = require("./services/notes/searchModeStore");
+
 const bot = new Bot(process.env.BOT_TOKEN);
 
 initializeDatabase();
@@ -69,6 +72,12 @@ bot.hears("➕ Create Memory", async (ctx) => {
   });
 
   await ctx.reply("🧠 Send memory title.");
+});
+
+bot.hears("🔍 Search Memory", async (ctx) => {
+  searchModeStore.set(ctx.from.id, true);
+
+  await ctx.reply("🔍 Enter memory number, title, keyword or idea.");
 });
 
 bot.hears("🗑 Delete Memory", async (ctx) => {
@@ -318,6 +327,34 @@ ${inputMethodLabel}
 });
 
 bot.on("message:text", async (ctx) => {
+  if (searchModeStore.has(ctx.from.id)) {
+    const query = ctx.message.text;
+
+    searchModeStore.delete(ctx.from.id);
+
+    searchMemory(ctx.from.id, query, async (results) => {
+      if (results.length === 0) {
+        await ctx.reply(`❌ No memories found for:\n\n${query}`);
+
+        return;
+      }
+
+      let text = `🔍 Search Results\n\n`;
+
+      results.forEach((note, index) => {
+        text += `${index + 1}. ${note.title}\n`;
+      });
+
+      text += `\n\nFound: ${results.length} memories`;
+
+      await ctx.reply(text, {
+        reply_markup: memoryBrowserKeyboard(results),
+      });
+    });
+
+    return;
+  }
+
   if (noteDeleteMode.has(ctx.from.id)) {
     const noteId = Number(ctx.message.text);
 
@@ -430,4 +467,4 @@ bot.on("message:text", async (ctx) => {
 
 bot.start();
 
-console.log("✅ Nexus Assistant v0.6.2 - Memory Unit Display Patch. 🚀");
+console.log("✅ Nexus Assistant v0.7.0 - Memory Search Engine. 🚀");
