@@ -1,7 +1,15 @@
 const { InlineKeyboard } = require("grammy");
 
-function searchFullResultsKeyboard() {
+function searchFullResultsKeyboard(results) {
   const keyboard = new InlineKeyboard();
+
+  const visibleResults = results.slice(0, 5);
+
+  visibleResults.forEach((note, index) => {
+    keyboard.text(`📖 ${index + 1}`, `view_${note.id}`);
+  });
+
+  keyboard.row();
 
   keyboard.text("◀", "search_prev");
 

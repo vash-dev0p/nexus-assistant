@@ -273,7 +273,7 @@ bot.callbackQuery(/^search_full_results$/, async (ctx) => {
   });
 
   await ctx.editMessageText(text, {
-    reply_markup: searchFullResultsKeyboard(),
+    reply_markup: searchFullResultsKeyboard(visibleResults),
   });
 });
 
