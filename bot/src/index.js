@@ -39,6 +39,8 @@ const memoryBrowserKeyboard = require("./keyboards/memoryBrowserKeyboard");
 
 const searchResultsKeyboard = require("./keyboards/searchResultsKeyboard");
 
+const searchFullResultsKeyboard = require("./keyboards/searchFullResultsKeyboard");
+
 const { updateLanguage } = require("./services/users/userRepository");
 
 const { updateUserLanguage } = require("./services/users/userService");
@@ -50,6 +52,8 @@ const noteEditMode = require("./services/notes/editModeStore");
 const noteCreationMode = require("./services/notes/notesStore");
 
 const searchModeStore = require("./services/notes/searchModeStore");
+
+const searchResultsStore = require("./services/notes/searchResultsStore");
 
 const memoryBookStore = require("./services/notes/memoryBookStore");
 
@@ -233,6 +237,46 @@ bot.callbackQuery(/^book_page$/, async (ctx) => {
   });
 });
 
+bot.callbackQuery(/^search_full_results$/, async (ctx) => {
+  const searchData = searchResultsStore.get(ctx.from.id);
+
+  if (!searchData) {
+    await ctx.answerCallbackQuery({
+      text: "❌ No search results found",
+    });
+
+    return;
+  }
+
+  const { query, results } = searchData;
+
+  const page = 1;
+
+  const pageSize = 5;
+
+  const end = Math.min(pageSize, results.length);
+
+  const visibleResults = results.slice(0, pageSize);
+
+  let text = `📜 Full Search Results\n\n`;
+
+  text += `🔍 Query: ${query}\n\n`;
+
+  text += `📚 Found: ${results.length} memories\n\n`;
+
+  text += `📖 Showing memories 1-${end}`;
+
+  text += `\n\n`;
+
+  visibleResults.forEach((note) => {
+    text += `📖 ${note.title}\n`;
+  });
+
+  await ctx.editMessageText(text, {
+    reply_markup: searchFullResultsKeyboard(),
+  });
+});
+
 bot.callbackQuery(/^book_next$/, async (ctx) => {
   const currentPage = memoryBookStore.get(ctx.from.id)?.page || 1;
 
@@ -409,6 +453,12 @@ bot.on("message:text", async (ctx) => {
       const totalResults = results.length;
 
       const visibleResults = results.slice(0, 5);
+
+      searchResultsStore.set(ctx.from.id, {
+        query,
+        results,
+        page: 1,
+      });
 
       let text = `🔍 Search Results\n\n`;
 
