@@ -33,6 +33,8 @@ const settingsCommand = require("./commands/settings");
 
 const renderNotesList = require("./services/notes/renderNotesList");
 
+const renderMemoryBook = require("./services/notes/renderMemoryBook");
+
 const memoryBrowserKeyboard = require("./keyboards/memoryBrowserKeyboard");
 
 const { updateLanguage } = require("./services/users/userRepository");
@@ -46,6 +48,8 @@ const noteEditMode = require("./services/notes/editModeStore");
 const noteCreationMode = require("./services/notes/notesStore");
 
 const searchModeStore = require("./services/notes/searchModeStore");
+
+const memoryBookStore = require("./services/notes/memoryBookStore");
 
 const bot = new Bot(process.env.BOT_TOKEN);
 
@@ -211,9 +215,34 @@ ${inputMethodLabel}
 });
 
 bot.callbackQuery(/^back_/, async (ctx) => {
+  memoryBookStore.set(ctx.from.id, {
+    page: 1,
+  });
   getUserNotes(ctx.from.id, async (notes) => {
-    await ctx.editMessageText(renderNotesList(notes), {
-      reply_markup: memoryBrowserKeyboard(notes),
+    await ctx.editMessageText(renderMemoryBook(notes, 1), {
+      reply_markup: memoryBrowserKeyboard(notes, 1),
+    });
+  });
+});
+
+bot.callbackQuery(/^book_page$/, async (ctx) => {
+  await ctx.answerCallbackQuery({
+    text: "📚 Memory Book Pagination",
+  });
+});
+
+bot.callbackQuery(/^book_next$/, async (ctx) => {
+  const currentPage = memoryBookStore.get(ctx.from.id)?.page || 1;
+
+  const nextPage = currentPage + 1;
+
+  memoryBookStore.set(ctx.from.id, {
+    page: nextPage,
+  });
+
+  getUserNotes(ctx.from.id, async (notes) => {
+    await ctx.editMessageText(renderMemoryBook(notes, nextPage), {
+      reply_markup: memoryBrowserKeyboard(notes, nextPage),
     });
   });
 });
