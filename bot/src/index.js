@@ -37,6 +37,8 @@ const renderMemoryBook = require("./services/notes/renderMemoryBook");
 
 const memoryBrowserKeyboard = require("./keyboards/memoryBrowserKeyboard");
 
+const searchResultsKeyboard = require("./keyboards/searchResultsKeyboard");
+
 const { updateLanguage } = require("./services/users/userRepository");
 
 const { updateUserLanguage } = require("./services/users/userService");
@@ -232,46 +234,31 @@ bot.callbackQuery(/^book_page$/, async (ctx) => {
 });
 
 bot.callbackQuery(/^book_next$/, async (ctx) => {
- const currentPage =
-  memoryBookStore.get(ctx.from.id)?.page || 1;
+  const currentPage = memoryBookStore.get(ctx.from.id)?.page || 1;
 
- getUserNotes(ctx.from.id, async (notes) => {
+  getUserNotes(ctx.from.id, async (notes) => {
+    const pageSize = 5;
 
-  const pageSize = 5;
+    const maxPage = Math.ceil(notes.length / pageSize);
 
-  const maxPage = Math.ceil(
-   notes.length / pageSize,
-  );
+    if (currentPage >= maxPage) {
+      await ctx.answerCallbackQuery({
+        text: "📚 Last page",
+      });
 
-  if (currentPage >= maxPage) {
-   await ctx.answerCallbackQuery({
-    text: "📚 Last page",
-   });
+      return;
+    }
 
-   return;
-  }
+    const nextPage = currentPage + 1;
 
-  const nextPage =
-   currentPage + 1;
+    memoryBookStore.set(ctx.from.id, {
+      page: nextPage,
+    });
 
-  memoryBookStore.set(ctx.from.id, {
-   page: nextPage,
+    await ctx.editMessageText(renderMemoryBook(notes, nextPage), {
+      reply_markup: memoryBrowserKeyboard(notes, nextPage),
+    });
   });
-
-  await ctx.editMessageText(
-   renderMemoryBook(
-    notes,
-    nextPage,
-   ),
-   {
-    reply_markup:
-     memoryBrowserKeyboard(
-      notes,
-      nextPage,
-     ),
-   },
-  );
- });
 });
 
 bot.callbackQuery(/^book_prev$/, async (ctx) => {
@@ -440,7 +427,7 @@ bot.on("message:text", async (ctx) => {
       }
 
       await ctx.reply(text, {
-        reply_markup: memoryBrowserKeyboard(visibleResults),
+        reply_markup: searchResultsKeyboard(visibleResults),
       });
     });
 
