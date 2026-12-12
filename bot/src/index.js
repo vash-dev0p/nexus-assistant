@@ -339,16 +339,28 @@ bot.on("message:text", async (ctx) => {
         return;
       }
 
+      const totalResults = results.length;
+
+      const visibleResults = results.slice(0, 5);
+
       let text = `🔍 Search Results\n\n`;
 
-      results.forEach((note, index) => {
-        text += `${index + 1}. ${note.title}\n`;
+      visibleResults.forEach((note) => {
+        text += `📖 ${note.title}\n`;
       });
 
-      text += `\n\nFound: ${results.length} memories`;
+      text += `\n\n📚 Found: ${totalResults} memories`;
+
+      if (totalResults > 5) {
+        text += `\n\n💡 Showing first 5 memories to keep results clear and easy to browse.`;
+
+        text += `\n\n🔍 Use more specific keywords to narrow your search.`;
+
+        text += `\n\n📜 Full Results mode will be available for exploring all matching memories.`;
+      }
 
       await ctx.reply(text, {
-        reply_markup: memoryBrowserKeyboard(results),
+        reply_markup: memoryBrowserKeyboard(visibleResults),
       });
     });
 
