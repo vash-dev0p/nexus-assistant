@@ -55,6 +55,8 @@ const searchModeStore = require("./services/notes/searchModeStore");
 
 const searchResultsStore = require("./services/notes/searchResultsStore");
 
+const navigationStore = require("./services/notes/navigationStore");
+
 const memoryBookStore = require("./services/notes/memoryBookStore");
 
 const bot = new Bot(process.env.BOT_TOKEN);
@@ -168,6 +170,14 @@ bot.callbackQuery(/^edit_/, async (ctx) => {
 bot.callbackQuery(/^view_/, async (ctx) => {
   const noteId = Number(ctx.callbackQuery.data.replace("view_", ""));
 
+  const currentNavigation = navigationStore.get(ctx.from.id);
+
+  if (!currentNavigation) {
+    navigationStore.set(ctx.from.id, {
+      source: "memory_book",
+    });
+  }
+
   getSingleNote(noteId, async (note) => {
     console.log("VIEW NOTE:", note);
     if (!note) {
@@ -221,13 +231,10 @@ ${inputMethodLabel}
 });
 
 bot.callbackQuery(/^back_/, async (ctx) => {
-  memoryBookStore.set(ctx.from.id, {
-    page: 1,
-  });
-  getUserNotes(ctx.from.id, async (notes) => {
-    await ctx.editMessageText(renderMemoryBook(notes, 1), {
-      reply_markup: memoryBrowserKeyboard(notes, 1),
-    });
+  const navigation = navigationStore.get(ctx.from.id);
+
+  await ctx.answerCallbackQuery({
+    text: navigation?.source || "memory_book",
   });
 });
 
@@ -238,6 +245,10 @@ bot.callbackQuery(/^book_page$/, async (ctx) => {
 });
 
 bot.callbackQuery(/^search_full_results$/, async (ctx) => {
+  navigationStore.set(ctx.from.id, {
+    source: "search_results",
+  });
+
   const searchData = searchResultsStore.get(ctx.from.id);
 
   if (!searchData) {
