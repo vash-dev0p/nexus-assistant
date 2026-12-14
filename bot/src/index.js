@@ -331,7 +331,19 @@ bot.callbackQuery(/^search_next$/, async (ctx) => {
 
   const currentPage = searchData.page || 1;
 
+  const pageSize = 5;
+
+  const maxPage = Math.ceil(searchData.results.length / pageSize);
+
   const nextPage = currentPage + 1;
+
+  if (currentPage >= maxPage) {
+    await ctx.answerCallbackQuery({
+      text: "📜 Last page",
+    });
+
+    return;
+  }
 
   searchData.page = nextPage;
 
