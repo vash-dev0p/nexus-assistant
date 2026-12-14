@@ -248,26 +248,12 @@ bot.callbackQuery(/^back_/, async (ctx) => {
 
     const { query, results } = searchData;
 
-    const pageSize = 5;
+    const page = searchData.page || 1;
 
-    const end = Math.min(pageSize, results.length);
-
-    const visibleResults = results.slice(0, pageSize);
-
-    let text = `📜 Full Search Results\n\n`;
-
-    text += `🔍 Query: ${query}\n\n`;
-
-    text += `📚 Found: ${results.length} memories\n\n`;
-
-    text += `📖 Showing memories 1-${end}\n\n`;
-
-    visibleResults.forEach((note) => {
-      text += `📖 ${note.title}\n`;
-    });
+    const text = renderSearchResults(query, results, page);
 
     await ctx.editMessageText(text, {
-      reply_markup: searchFullResultsKeyboard(visibleResults),
+      reply_markup: searchFullResultsKeyboard(results, page),
     });
 
     return;
