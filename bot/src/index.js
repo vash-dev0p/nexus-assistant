@@ -101,10 +101,6 @@ bot.hears("🔍 Search Memory", async (ctx) => {
 });
 
 bot.hears("📜 Memory Timeline", async (ctx) => {
-  timelineStore.set(ctx.from.id, {
-    page: 1,
-  });
-
   getUserNotes(ctx.from.id, async (notes) => {
     const sortedNotes = [...notes].sort((a, b) => {
       const dateA = new Date(a.createdAt || a.createdat);
@@ -114,9 +110,82 @@ bot.hears("📜 Memory Timeline", async (ctx) => {
       return dateB - dateA;
     });
 
-    await ctx.reply(renderTimeline(sortedNotes), {
-      reply_markup: timelineKeyboard(sortedNotes),
+    timelineStore.set(ctx.from.id, {
+      notes: sortedNotes,
+      page: 1,
     });
+
+    const page = 1;
+
+    await ctx.reply(renderTimeline(sortedNotes, page), {
+      reply_markup: timelineKeyboard(sortedNotes, page),
+    });
+  });
+});
+
+bot.callbackQuery(/^timeline_page$/, async (ctx) => {
+  await ctx.answerCallbackQuery({
+    text: "📜 Timeline Pagination",
+  });
+});
+
+bot.callbackQuery(/^timeline_next$/, async (ctx) => {
+  const timelineData = timelineStore.get(ctx.from.id);
+
+  if (!timelineData) {
+    return;
+  }
+
+  const currentPage = timelineData.page || 1;
+
+  const pageSize = 5;
+
+  const maxPage = Math.ceil(timelineData.notes.length / pageSize);
+
+  if (currentPage >= maxPage) {
+    await ctx.answerCallbackQuery({
+      text: "📜 Last page",
+    });
+
+    return;
+  }
+
+  const nextPage = currentPage + 1;
+
+  timelineData.page = nextPage;
+
+  timelineStore.set(ctx.from.id, timelineData);
+
+  await ctx.editMessageText(renderTimeline(timelineData.notes, nextPage), {
+    reply_markup: timelineKeyboard(timelineData.notes, nextPage),
+  });
+});
+
+bot.callbackQuery(/^timeline_prev$/, async (ctx) => {
+  const timelineData = timelineStore.get(ctx.from.id);
+
+  if (!timelineData) {
+    return;
+  }
+
+  const currentPage = timelineData.page || 1;
+
+  if (currentPage <= 1) {
+    await ctx.answerCallbackQuery({
+      text: "📜 First page",
+    });
+
+    return;
+  }
+
+  const prevPage = currentPage - 1;
+
+  timelineData.page = prevPage;
+
+  timelineStore.set(ctx.from.id, timelineData);
+
+  await ctx.editMessageText(renderTimeline(timelineData.notes, prevPage), {
+    reply_markup: timelineKeyboard(timelineData.notes, prevPage),
   });
 });
 
