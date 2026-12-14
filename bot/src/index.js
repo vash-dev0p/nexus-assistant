@@ -233,8 +233,52 @@ ${inputMethodLabel}
 bot.callbackQuery(/^back_/, async (ctx) => {
   const navigation = navigationStore.get(ctx.from.id);
 
-  await ctx.answerCallbackQuery({
-    text: navigation?.source || "memory_book",
+  if (navigation?.source === "search_results") {
+    const searchData = searchResultsStore.get(ctx.from.id);
+
+    if (!searchData) {
+      await ctx.answerCallbackQuery({
+        text: "❌ No search results found",
+      });
+
+      return;
+    }
+
+    const { query, results } = searchData;
+
+    const pageSize = 5;
+
+    const end = Math.min(pageSize, results.length);
+
+    const visibleResults = results.slice(0, pageSize);
+
+    let text = `📜 Full Search Results\n\n`;
+
+    text += `🔍 Query: ${query}\n\n`;
+
+    text += `📚 Found: ${results.length} memories\n\n`;
+
+    text += `📖 Showing memories 1-${end}\n\n`;
+
+    visibleResults.forEach((note) => {
+      text += `📖 ${note.title}\n`;
+    });
+
+    await ctx.editMessageText(text, {
+      reply_markup: searchFullResultsKeyboard(visibleResults),
+    });
+
+    return;
+  }
+
+  memoryBookStore.set(ctx.from.id, {
+    page: 1,
+  });
+
+  getUserNotes(ctx.from.id, async (notes) => {
+    await ctx.editMessageText(renderMemoryBook(notes, 1), {
+      reply_markup: memoryBrowserKeyboard(notes, 1),
+    });
   });
 });
 
