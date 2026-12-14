@@ -35,6 +35,8 @@ const renderNotesList = require("./services/notes/renderNotesList");
 
 const renderMemoryBook = require("./services/notes/renderMemoryBook");
 
+const renderSearchResults = require("./services/notes/renderSearchResults");
+
 const memoryBrowserKeyboard = require("./keyboards/memoryBrowserKeyboard");
 
 const searchResultsKeyboard = require("./keyboards/searchResultsKeyboard");
@@ -305,30 +307,78 @@ bot.callbackQuery(/^search_full_results$/, async (ctx) => {
 
   const { query, results } = searchData;
 
-  const page = 1;
+  const page = searchData.page || 1;
 
-  const pageSize = 5;
-
-  const end = Math.min(pageSize, results.length);
-
-  const visibleResults = results.slice(0, pageSize);
-
-  let text = `📜 Full Search Results\n\n`;
-
-  text += `🔍 Query: ${query}\n\n`;
-
-  text += `📚 Found: ${results.length} memories\n\n`;
-
-  text += `📖 Showing memories 1-${end}`;
-
-  text += `\n\n`;
-
-  visibleResults.forEach((note) => {
-    text += `📖 ${note.title}\n`;
-  });
+  const text = renderSearchResults(query, results, page);
 
   await ctx.editMessageText(text, {
-    reply_markup: searchFullResultsKeyboard(visibleResults),
+    reply_markup: searchFullResultsKeyboard(results, page),
+  });
+});
+
+bot.callbackQuery(/^search_page$/, async (ctx) => {
+  await ctx.answerCallbackQuery({
+    text: "📜 Search Results Pagination",
+  });
+});
+
+bot.callbackQuery(/^search_next$/, async (ctx) => {
+  const searchData = searchResultsStore.get(ctx.from.id);
+
+  if (!searchData) {
+    return;
+  }
+
+  const currentPage = searchData.page || 1;
+
+  const nextPage = currentPage + 1;
+
+  searchData.page = nextPage;
+
+  searchResultsStore.set(ctx.from.id, searchData);
+
+  const text = renderSearchResults(
+    searchData.query,
+    searchData.results,
+    nextPage,
+  );
+
+  await ctx.editMessageText(text, {
+    reply_markup: searchFullResultsKeyboard(searchData.results, nextPage),
+  });
+});
+
+bot.callbackQuery(/^search_prev$/, async (ctx) => {
+  const searchData = searchResultsStore.get(ctx.from.id);
+
+  if (!searchData) {
+    return;
+  }
+
+  const currentPage = searchData.page || 1;
+
+  if (currentPage <= 1) {
+    await ctx.answerCallbackQuery({
+      text: "📜 First page",
+    });
+
+    return;
+  }
+
+  const prevPage = currentPage - 1;
+
+  searchData.page = prevPage;
+
+  searchResultsStore.set(ctx.from.id, searchData);
+
+  const text = renderSearchResults(
+    searchData.query,
+    searchData.results,
+    prevPage,
+  );
+
+  await ctx.editMessageText(text, {
+    reply_markup: searchFullResultsKeyboard(searchData.results, prevPage),
   });
 });
 
