@@ -37,6 +37,12 @@ const renderMemoryBook = require("./services/notes/renderMemoryBook");
 
 const renderSearchResults = require("./services/notes/renderSearchResults");
 
+const renderTimeline = require("./services/notes/renderTimeline");
+
+const timelineKeyboard = require("./keyboards/timelineKeyboard");
+
+const timelineStore = require("./services/notes/timelineStore");
+
 const memoryBrowserKeyboard = require("./keyboards/memoryBrowserKeyboard");
 
 const searchResultsKeyboard = require("./keyboards/searchResultsKeyboard");
@@ -92,6 +98,26 @@ bot.hears("🔍 Search Memory", async (ctx) => {
   searchModeStore.set(ctx.from.id, true);
 
   await ctx.reply("🔍 Enter memory number, title, keyword or idea.");
+});
+
+bot.hears("📜 Memory Timeline", async (ctx) => {
+  timelineStore.set(ctx.from.id, {
+    page: 1,
+  });
+
+  getUserNotes(ctx.from.id, async (notes) => {
+    const sortedNotes = [...notes].sort((a, b) => {
+      const dateA = new Date(a.createdAt || a.createdat);
+
+      const dateB = new Date(b.createdAt || b.createdat);
+
+      return dateB - dateA;
+    });
+
+    await ctx.reply(renderTimeline(sortedNotes), {
+      reply_markup: timelineKeyboard(sortedNotes),
+    });
+  });
 });
 
 bot.hears("🗑 Delete Memory", async (ctx) => {
