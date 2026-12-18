@@ -264,15 +264,25 @@ bot.callbackQuery(/^edit_/, async (ctx) => {
   await ctx.reply("✏ Send new memory content.");
 });
 
-bot.callbackQuery(/^view_/, async (ctx) => {
-  const noteId = Number(ctx.callbackQuery.data.replace("view_", ""));
+bot.callbackQuery(/^(view_|timeline_view_)\d+$/, async (ctx) => {
+  const callbackData = ctx.callbackQuery.data;
 
-  const currentNavigation = navigationStore.get(ctx.from.id);
+  const isTimeline = callbackData.startsWith("timeline_view_");
 
-  if (!currentNavigation) {
+  const noteId = Number(callbackData.replace(/^(timeline_view_|view_)/, ""));
+
+  if (isTimeline) {
     navigationStore.set(ctx.from.id, {
-      source: "memory_book",
+      source: "timeline",
     });
+  } else {
+    const currentNavigation = navigationStore.get(ctx.from.id);
+
+    if (!currentNavigation) {
+      navigationStore.set(ctx.from.id, {
+        source: "memory_book",
+      });
+    }
   }
 
   getSingleNote(noteId, async (note) => {
@@ -329,6 +339,26 @@ ${inputMethodLabel}
 
 bot.callbackQuery(/^back_/, async (ctx) => {
   const navigation = navigationStore.get(ctx.from.id);
+
+  if (navigation?.source === "timeline") {
+    const timelineData = timelineStore.get(ctx.from.id);
+
+    if (!timelineData) {
+      await ctx.answerCallbackQuery({
+        text: "❌ Timeline session not found",
+      });
+
+      return;
+    }
+
+    const page = timelineData.page || 1;
+
+    await ctx.editMessageText(renderTimeline(timelineData.notes, page), {
+      reply_markup: timelineKeyboard(timelineData.notes, page),
+    });
+
+    return;
+  }
 
   if (navigation?.source === "search_results") {
     const searchData = searchResultsStore.get(ctx.from.id);

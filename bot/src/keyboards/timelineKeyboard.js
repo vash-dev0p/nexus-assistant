@@ -12,7 +12,7 @@ function timelineKeyboard(notes, page = 1) {
   const visibleNotes = notes.slice(start, end);
 
   visibleNotes.forEach((note, index) => {
-    keyboard.text(`📖 ${start + index + 1}`, `view_${note.id}`);
+    keyboard.text(`📖 ${start + index + 1}`, `timeline_view_${note.id}`);
 
     keyboard.row();
   });
