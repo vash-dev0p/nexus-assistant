@@ -134,23 +134,29 @@ bot.hears("📜 Memory Timeline", async (ctx) => {
   clearMemoryInputModes(userId);
 
   getUserNotes(userId, async (notes) => {
+    const mode = "journey";
+
     const sortedNotes = [...notes].sort((a, b) => {
-      const dateA = new Date(a.createdAt || a.createdat);
+      const dateA = new Date(a.createdAt || a.createdat || 0).getTime();
 
-      const dateB = new Date(b.createdAt || b.createdat);
+      const dateB = new Date(b.createdAt || b.createdat || 0).getTime();
 
-      return dateB - dateA;
+      const timeA = Number.isFinite(dateA) ? dateA : 0;
+      const timeB = Number.isFinite(dateB) ? dateB : 0;
+
+      return timeA - timeB || Number(a.id) - Number(b.id);
     });
 
-    timelineStore.set(ctx.from.id, {
+    timelineStore.set(userId, {
       notes: sortedNotes,
       page: 1,
+      mode: mode,
     });
 
     const page = 1;
 
-    await ctx.reply(renderTimeline(sortedNotes, page), {
-      reply_markup: timelineKeyboard(sortedNotes, page),
+    await ctx.reply(renderTimeline(sortedNotes, page, mode), {
+      reply_markup: timelineKeyboard(sortedNotes, page, mode),
     });
   });
 });
@@ -158,6 +164,51 @@ bot.hears("📜 Memory Timeline", async (ctx) => {
 bot.callbackQuery(/^timeline_page$/, async (ctx) => {
   await ctx.answerCallbackQuery({
     text: "📜 Timeline Pagination",
+  });
+});
+
+bot.callbackQuery(/^timeline_mode_(journey|recent)$/, async (ctx) => {
+  const userId = ctx.from.id;
+
+  const selectedMode = ctx.match[1];
+
+  const timelineData = timelineStore.get(userId);
+
+  if (!timelineData) {
+    await ctx.answerCallbackQuery({
+      text: "❌ Timeline session not found",
+    });
+
+    return;
+  }
+
+  if (timelineData.mode === selectedMode) {
+    await ctx.answerCallbackQuery({
+      text: "✅ Mode already active",
+    });
+
+    return;
+  }
+
+  const sortedNotes = [...timelineData.notes].reverse();
+
+  timelineData.notes = sortedNotes;
+
+  timelineData.page = 1;
+
+  timelineData.mode = selectedMode;
+
+  timelineStore.set(userId, timelineData);
+
+  await ctx.answerCallbackQuery({
+    text:
+      selectedMode === "journey"
+        ? "🧭 Journey Mode activated"
+        : "⚡ Recent Mode activated",
+  });
+
+  await ctx.editMessageText(renderTimeline(sortedNotes, 1, selectedMode), {
+    reply_markup: timelineKeyboard(sortedNotes, 1, selectedMode),
   });
 });
 
@@ -188,9 +239,16 @@ bot.callbackQuery(/^timeline_next$/, async (ctx) => {
 
   timelineStore.set(ctx.from.id, timelineData);
 
-  await ctx.editMessageText(renderTimeline(timelineData.notes, nextPage), {
-    reply_markup: timelineKeyboard(timelineData.notes, nextPage),
-  });
+  await ctx.editMessageText(
+    renderTimeline(timelineData.notes, nextPage, timelineData.mode),
+    {
+      reply_markup: timelineKeyboard(
+        timelineData.notes,
+        nextPage,
+        timelineData.mode,
+      ),
+    },
+  );
 });
 
 bot.callbackQuery(/^timeline_prev$/, async (ctx) => {
@@ -216,9 +274,16 @@ bot.callbackQuery(/^timeline_prev$/, async (ctx) => {
 
   timelineStore.set(ctx.from.id, timelineData);
 
-  await ctx.editMessageText(renderTimeline(timelineData.notes, prevPage), {
-    reply_markup: timelineKeyboard(timelineData.notes, prevPage),
-  });
+  await ctx.editMessageText(
+    renderTimeline(timelineData.notes, prevPage, timelineData.mode),
+    {
+      reply_markup: timelineKeyboard(
+        timelineData.notes,
+        prevPage,
+        timelineData.mode,
+      ),
+    },
+  );
 });
 
 bot.hears("🗑 Delete Memory", async (ctx) => {
@@ -397,9 +462,16 @@ bot.callbackQuery(/^back_/, async (ctx) => {
 
     const page = timelineData.page || 1;
 
-    await ctx.editMessageText(renderTimeline(timelineData.notes, page), {
-      reply_markup: timelineKeyboard(timelineData.notes, page),
-    });
+    await ctx.editMessageText(
+      renderTimeline(timelineData.notes, page, timelineData.mode),
+      {
+        reply_markup: timelineKeyboard(
+          timelineData.notes,
+          page,
+          timelineData.mode,
+        ),
+      },
+    );
 
     return;
   }

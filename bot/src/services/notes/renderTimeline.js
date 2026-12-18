@@ -1,4 +1,4 @@
-function renderTimeline(notes, page = 1) {
+function renderTimeline(notes, page = 1, mode = "journey") {
   const pageSize = 5;
 
   const start = (page - 1) * pageSize;
@@ -9,6 +9,15 @@ function renderTimeline(notes, page = 1) {
   const totalMemories = notes.length;
 
   let text = "📜 Memory Timeline\n\n";
+
+  if (mode === "journey") {
+    text += "🧭 Journey Mode\n";
+    text +=
+      "Travel through your memories from the first recorded thought to who you are today.\n\n";
+  } else if (mode === "recent") {
+    text += "⚡ Recent Mode\n";
+    text += "Explore your newest thoughts and memories.\n\n";
+  }
 
   text += `📚 Total Memories: ${totalMemories}\n`;
 
