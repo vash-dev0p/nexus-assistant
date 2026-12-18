@@ -13,9 +13,9 @@ function timelineKeyboard(notes, page = 1) {
 
   visibleNotes.forEach((note, index) => {
     keyboard.text(`📖 ${start + index + 1}`, `timeline_view_${note.id}`);
-
-    keyboard.row();
   });
+
+  keyboard.row();
 
   keyboard.text("◀", "timeline_prev");
 
