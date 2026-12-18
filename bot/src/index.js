@@ -69,16 +69,36 @@ const memoryBookStore = require("./services/notes/memoryBookStore");
 
 const bot = new Bot(process.env.BOT_TOKEN);
 
+function clearMemoryInputModes(userId) {
+  searchModeStore.delete(userId);
+  noteCreationMode.delete(userId);
+  noteDeleteMode.delete(userId);
+  noteEditMode.delete(userId);
+}
+
 initializeDatabase();
 
-bot.command("start", startCommand);
+bot.command("start", async (ctx) => {
+  clearMemoryInputModes(ctx.from.id);
+
+  await startCommand(ctx);
+});
 bot.command("help", helpCommand);
 bot.command("about", aboutCommand);
 
-bot.hears("🏠 Home", startCommand);
+bot.hears("🏠 Home", async (ctx) => {
+  clearMemoryInputModes(ctx.from.id);
+
+  await startCommand(ctx);
+});
 
 bot.hears("🤖 AI Assistant", aiCommand);
-bot.hears("🧠 Memory", notesCommand);
+
+bot.hears("🧠 Memory", async (ctx) => {
+  clearMemoryInputModes(ctx.from.id);
+
+  await notesCommand(ctx);
+});
 
 bot.hears("⚡ Automations", automationsCommand);
 bot.hears("👤 Profile", profileCommand);
@@ -87,7 +107,11 @@ bot.hears("❤️ Support Nexus", supportCommand);
 bot.hears("⚙️ Settings", settingsCommand);
 
 bot.hears("➕ Create Memory", async (ctx) => {
-  noteCreationMode.set(ctx.from.id, {
+  const userId = ctx.from.id;
+
+  clearMemoryInputModes(userId);
+
+  noteCreationMode.set(userId, {
     state: "title",
   });
 
@@ -95,13 +119,21 @@ bot.hears("➕ Create Memory", async (ctx) => {
 });
 
 bot.hears("🔍 Search Memory", async (ctx) => {
-  searchModeStore.set(ctx.from.id, true);
+  const userId = ctx.from.id;
+
+  clearMemoryInputModes(userId);
+
+  searchModeStore.set(userId, true);
 
   await ctx.reply("🔍 Enter memory number, title, keyword or idea.");
 });
 
 bot.hears("📜 Memory Timeline", async (ctx) => {
-  getUserNotes(ctx.from.id, async (notes) => {
+  const userId = ctx.from.id;
+
+  clearMemoryInputModes(userId);
+
+  getUserNotes(userId, async (notes) => {
     const sortedNotes = [...notes].sort((a, b) => {
       const dateA = new Date(a.createdAt || a.createdat);
 
@@ -190,13 +222,21 @@ bot.callbackQuery(/^timeline_prev$/, async (ctx) => {
 });
 
 bot.hears("🗑 Delete Memory", async (ctx) => {
-  noteDeleteMode.add(ctx.from.id);
+  const userId = ctx.from.id;
+
+  clearMemoryInputModes(userId);
+
+  noteDeleteMode.add(userId);
 
   await ctx.reply("🗑 Send memory ID to delete.");
 });
 
 bot.hears("✏ Edit Memory", async (ctx) => {
-  noteEditMode.set(ctx.from.id, true);
+  const userId = ctx.from.id;
+
+  clearMemoryInputModes(userId);
+
+  noteEditMode.set(userId, true);
 
   await ctx.reply("✏ Send memory ID to edit.");
 });
@@ -264,25 +304,29 @@ bot.callbackQuery(/^edit_/, async (ctx) => {
   await ctx.reply("✏ Send new memory content.");
 });
 
-bot.callbackQuery(/^(view_|timeline_view_)\d+$/, async (ctx) => {
+bot.callbackQuery(/^(view_|timeline_view_|search_view_)\d+$/, async (ctx) => {
   const callbackData = ctx.callbackQuery.data;
 
   const isTimeline = callbackData.startsWith("timeline_view_");
 
-  const noteId = Number(callbackData.replace(/^(timeline_view_|view_)/, ""));
+  const isSearch = callbackData.startsWith("search_view_");
+
+  const noteId = Number(
+    callbackData.replace(/^(timeline_view_|search_view_|view_)/, ""),
+  );
 
   if (isTimeline) {
     navigationStore.set(ctx.from.id, {
       source: "timeline",
     });
+  } else if (isSearch) {
+    navigationStore.set(ctx.from.id, {
+      source: "search_results",
+    });
   } else {
-    const currentNavigation = navigationStore.get(ctx.from.id);
-
-    if (!currentNavigation) {
-      navigationStore.set(ctx.from.id, {
-        source: "memory_book",
-      });
-    }
+    navigationStore.set(ctx.from.id, {
+      source: "memory_book",
+    });
   }
 
   getSingleNote(noteId, async (note) => {

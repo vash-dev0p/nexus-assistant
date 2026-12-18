@@ -12,7 +12,7 @@ function searchFullResultsKeyboard(results, page = 1) {
   const visibleResults = results.slice(start, end);
 
   visibleResults.forEach((note, index) => {
-    keyboard.text(`📖 ${start + index + 1}`, `view_${note.id}`);
+    keyboard.text(`📖 ${start + index + 1}`, `search_view_${note.id}`);
   });
 
   keyboard.row();

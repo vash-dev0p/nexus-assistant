@@ -4,7 +4,7 @@ function searchResultsKeyboard(notes) {
   const keyboard = new InlineKeyboard();
 
   notes.forEach((note, index) => {
-    keyboard.text(`📖 ${index + 1}`, `view_${note.id}`);
+    keyboard.text(`📖 ${index + 1}`, `search_view_${note.id}`);
   });
 
   keyboard.row();
