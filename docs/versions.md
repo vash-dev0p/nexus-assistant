@@ -49,33 +49,87 @@ Status: Planned
 
 ## v0.8.0
 
-Memory Timeline
+Memory Experience Enhancements
 
 Status: Planned
 
 ### Planned
 
-- Memory History
-- Timeline Navigation
-- Recent Memories
-- Open Memory from Timeline
-- Chronological Browsing
+- Advanced Memory Organization
+- Memory Collections
+- Memory Filtering
+- Improved Memory Metadata
+- Enhanced Memory Editing Experience
+
+### Notes
+
+The original Memory Timeline milestone was completed
+as part of v0.7.0.
+
+Version v0.8.0 will focus on extending the memory
+management experience beyond basic search and timeline
+navigation.
 
 ---
 
 ## v0.7.0
 
-Memory Search Engine
+Memory Search & Timeline Experience
 
-Status: Planned
+Status: Ready for Release
 
-### Planned
+### Memory Search Engine
 
 - Search by Memory Number
 - Search by Title
 - Search by Keyword
 - Search Results Navigation
-- Reader Integration
+- Full Search Results
+- Search Results Pagination
+- Memory Reader Integration
+- Search Navigation Context Preservation
+
+### Memory Timeline 2.0
+
+- Memory Timeline Navigation
+- Chronological Memory Browsing
+- Journey Mode (Oldest to Newest)
+- Recent Mode (Newest to Oldest)
+- Timeline Mode Switching
+- Active Mode Indicator
+- Timeline Pagination
+- Compact Timeline List
+- Memory Reader Integration
+- Timeline Navigation Context Preservation
+
+### Memory Reader & Editing UX
+
+- Unified Memory Reader
+- Previous and Next Memory Navigation
+- Memory Position Tracking
+- Edit Memory Warning
+- View Updated Memory
+- Cancel Editing
+- Navigation Preservation After Editing
+
+### Stability Improvements
+
+- Memory Input Mode Isolation
+- Safe Navigation Between Search and Timeline
+- Invalid Date Handling
+- Empty Timeline Handling
+- Empty Timeline Keyboard Protection
+- Callback Query Acknowledgement
+- Predictable Memory Sorting
+
+### Notes
+
+This release combines the originally planned Memory Search
+and Memory Timeline milestones into a unified memory
+navigation and browsing experience.
+
+The release also improves memory editing safety and
+preserves navigation context across Reader interactions.
 
 ---
 

@@ -2,7 +2,11 @@
 
 ## Version
 
-v0.7.0
+## Target Version
+
+v1.1.0
+
+Status: Planned
 
 ---
 
@@ -43,6 +47,27 @@ Each Memory Unit contains:
 - Metadata
 
 ---
+
+---
+
+## Memory Editor
+
+The Telegram Mini App will provide an advanced
+Memory Unit editing interface.
+
+### Planned Features
+
+- Open existing Memory Unit
+- Load current memory content
+- Edit individual words and paragraphs
+- Preserve unchanged content
+- Save updated memory
+- Cancel unsaved changes
+- Return to Memory Reader
+
+The editor will allow users to modify existing
+memories without replacing the entire text
+through a Telegram chat message.
 
 ## Profile
 

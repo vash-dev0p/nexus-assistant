@@ -86,6 +86,43 @@ Instead, it acts as a navigation hub for:
 
 This approach allows Nexus Memory to scale from a handful of memories to thousands of Memory Units without overwhelming the user.
 
+## Memory Timeline 2.0
+
+Memory Timeline provides two complementary ways
+to explore personal memories.
+
+### Journey Mode
+
+Journey Mode allows users to explore memories
+from the oldest to the newest.
+
+It is designed to support reflection,
+personal growth, and rediscovery.
+
+### Recent Mode
+
+Recent Mode allows users to explore memories
+from the newest to the oldest.
+
+It provides quick access to recent thoughts,
+ideas, and experiences.
+
+### Timeline Navigation
+
+Both modes support:
+
+- Chronological Browsing
+- Memory Pagination
+- Memory Reader Integration
+- Mode Switching
+- Navigation Context Preservation
+
+Together, Journey Mode and Recent Mode transform
+Memory Timeline from a simple chronological list
+into a personal memory exploration experience.
+
+---
+
 ## Future Capabilities
 
 ### Memory Capture
@@ -121,7 +158,6 @@ Users will be able to request:
 - Collections of ideas
 - AI summaries of years of memories
 - Context-aware memory timelines
-- Browsing personal memory timelines
 - Discovering forgotten ideas
 - Exploring memories by historical periods
 

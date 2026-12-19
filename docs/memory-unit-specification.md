@@ -70,3 +70,55 @@ Voice recording attached to memory.
 ### shareLink
 
 Public or private sharing link.
+
+---
+
+## Memory Unit Operations (v0.7.0)
+
+### Creation
+
+Memory Units are created through a two-step process:
+
+1. Enter Memory Title.
+2. Enter Memory Content.
+
+The Memory Unit is saved after both steps are completed.
+
+### Reading
+
+Memory Reader displays:
+
+- Memory Title
+- Memory Content
+- Core Thought (when available)
+- Input Method
+- Creation Date
+- Current / Total Memory Position
+
+### Editing
+
+Memory editing is currently performed through Telegram chat messages.
+
+The new content replaces the existing Memory Unit content.
+
+The editing interface includes:
+
+- Editing Limitation Notice
+- View Updated Memory
+- Cancel Editing
+
+Advanced text editing is planned for Nexus Mini App.
+
+### Deletion
+
+Memory Units can be deleted through Memory Reader.
+
+### Navigation
+
+Memory Reader is shared by:
+
+- Memory Search
+- Memory Timeline
+
+The navigation system preserves the source context when
+returning from Memory Reader.

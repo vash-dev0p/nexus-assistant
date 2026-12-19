@@ -2,38 +2,45 @@
 
 ## ✅ Completed
 
-### v0.1.0
-Foundation
+### v0.1.0 - Foundation
 
-### v0.2.0
-Navigation System
+- Repository Initialization
+- Project Structure
+- GitHub Integration
 
-### v0.3.0
-User Profiles
+### v0.2.0 - Navigation System
 
-### v0.4.0
-Language Settings
+- Product-Oriented Navigation
+- Main Application Modules
+- Multi-Language Architecture
 
-### v0.5.0
-Notes & Database
+### v0.3.0 - User Profiles
 
-### v0.6.0
-Cloud Deployment & Portfolio
+- User Profiles
+- User Registration
+- User Preferences
+
+### v0.4.x - Language Settings & UX
+
+- Language Settings
+- Language Persistence
+- Navigation Improvements
+
+### v0.5.0 - Notes & Database
+
+- SQLite Notes Storage
+- Notes CRUD
+- Notes Services
+- Notes Repository
+
+### v0.6.0 - Cloud Deployment
 
 - Northflank Hosting
 - GitHub CI/CD
-- Auto Deployment
-- SQLite Production Deployment
-- 24/7 Availability
-- Portfolio Documentation
-- First Public Release
+- Automatic Deployment
+- Production Validation
 
----
-
-## 🚧 In Progress
-
-### v0.6.1
-Memory Foundation
+### v0.6.1 - Memory Foundation
 
 - Memory Unit Architecture
 - Core Thought Support
@@ -42,32 +49,67 @@ Memory Foundation
 - Memory Unit Card Layout
 - Nexus Memory Vision Documentation
 
+### v0.6.2 - Memory Browser & Reader
+
+- Memory Library
+- Memory Browser
+- Memory Reader
+- Previous / Next Navigation
+- Memory Position Tracking
+- Reader Action Buttons
+
 ---
 
-### v0.7.0
-Memory Search Engine
+## 🚧 Ready for Release
 
-- Search Memory by Title
-- Search Memory by Memory Number
-- Search Memory by Keywords
-- Search Results Navigation
+### v0.7.0 - Memory Search & Timeline Experience
+
+#### Memory Search
+
+- Search by Memory Number
+- Search by Title
+- Search by Keyword
+- Full Search Results
+- Search Pagination
 - Reader Integration
 
----
+#### Memory Timeline 2.0
 
-### v0.8.0
-Memory Timeline
-
-- Memory History View
-- Timeline Navigation
 - Chronological Memory Browsing
-- Open Memory from Timeline
-- Recent Memories View
+- Journey Mode
+- Recent Mode
+- Timeline Pagination
+- Mode Switching
+- Navigation Context Preservation
+
+#### Memory Editing UX
+
+- Edit Memory Warning
+- View Updated Memory
+- Cancel Editing
+- Safe Editing Cancellation
+- Reader Navigation Preservation
+
+#### Stability
+
+- Input Mode Isolation
+- Invalid Date Handling
+- Empty Timeline Handling
+- Callback Query Acknowledgement
 
 ---
 
-### v0.9.0
-AI Memory Assistant
+## 📋 Planned
+
+### v0.8.0 - Memory Experience Enhancements
+
+- Advanced Memory Organization
+- Memory Collections
+- Memory Filtering
+- Improved Memory Metadata
+- Enhanced Memory Editing Experience
+
+### v0.9.0 - AI Memory Assistant
 
 - AI Memory Search
 - Semantic Search
@@ -75,10 +117,7 @@ AI Memory Assistant
 - Context Discovery
 - Related Memory Suggestions
 
----
-
-### v1.0.0
-Memory Automations
+### v1.0.0 - Memory Automations
 
 - Automatic Categorization
 - Memory Linking
@@ -86,10 +125,7 @@ Memory Automations
 - Memory Collections
 - Automated Workflows
 
----
-
-### v1.1.0
-Telegram Mini App
+### v1.1.0 - Telegram Mini App
 
 - Memory Library Dashboard
 - Search Interface
