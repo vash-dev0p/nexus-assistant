@@ -301,6 +301,10 @@ bot.hears("✏ Edit Memory", async (ctx) => {
 
   clearMemoryInputModes(userId);
 
+  navigationStore.set(userId, {
+    source: "memory_book",
+  });
+
   noteEditMode.set(userId, true);
 
   await ctx.reply("✏ Send memory ID to edit.");
@@ -376,61 +380,72 @@ bot.callbackQuery(/^edit_/, async (ctx) => {
   );
 });
 
-bot.callbackQuery(/^(view_|timeline_view_|search_view_)\d+$/, async (ctx) => {
-  const callbackData = ctx.callbackQuery.data;
+bot.callbackQuery(
+  /^(view_|timeline_view_|search_view_|updated_view_)\d+$/,
+  async (ctx) => {
+    const callbackData = ctx.callbackQuery.data;
 
-  const isTimeline = callbackData.startsWith("timeline_view_");
+    const isTimeline = callbackData.startsWith("timeline_view_");
 
-  const isSearch = callbackData.startsWith("search_view_");
+    const isSearch = callbackData.startsWith("search_view_");
 
-  const noteId = Number(
-    callbackData.replace(/^(timeline_view_|search_view_|view_)/, ""),
-  );
+    const isUpdatedView = callbackData.startsWith("updated_view_");
 
-  if (isTimeline) {
-    navigationStore.set(ctx.from.id, {
-      source: "timeline",
-    });
-  } else if (isSearch) {
-    navigationStore.set(ctx.from.id, {
-      source: "search_results",
-    });
-  } else {
-    navigationStore.set(ctx.from.id, {
-      source: "memory_book",
-    });
-  }
+    const noteId = Number(
+      callbackData.replace(
+        /^(timeline_view_|search_view_|updated_view_|view_)/,
+        "",
+      ),
+    );
 
-  await ctx.answerCallbackQuery();
-
-  getSingleNote(noteId, async (note) => {
-    console.log("VIEW NOTE:", note);
-    if (!note) {
-      await ctx.reply("❌ Memory not found");
-      return;
+    if (!isUpdatedView) {
+      if (isTimeline) {
+        navigationStore.set(ctx.from.id, {
+          source: "timeline",
+        });
+      } else if (isSearch) {
+        navigationStore.set(ctx.from.id, {
+          source: "search_results",
+        });
+      } else {
+        navigationStore.set(ctx.from.id, {
+          source: "memory_book",
+        });
+      }
     }
 
-    const createdDate =
-      note.createdAt || note.createdat
-        ? new Date(note.createdAt || note.createdat).toISOString().split("T")[0]
-        : "Unknown";
+    await ctx.answerCallbackQuery();
 
-    const title = note.title || "";
+    getSingleNote(noteId, async (note) => {
+      console.log("VIEW NOTE:", note);
+      if (!note) {
+        await ctx.reply("❌ Memory not found");
+        return;
+      }
 
-    const coreThought = note.coreThought || note.corethought || "";
+      const createdDate =
+        note.createdAt || note.createdat
+          ? new Date(note.createdAt || note.createdat)
+              .toISOString()
+              .split("T")[0]
+          : "Unknown";
 
-    const inputMethod = note.inputMethod || note.inputmethod || "manual";
+      const title = note.title || "";
 
-    const inputMethodLabel =
-      inputMethod === "manual" ? "✍️ Manual Entry" : inputMethod;
+      const coreThought = note.coreThought || note.corethought || "";
 
-    let memoryText = `🧠 ${title}\n\n`;
+      const inputMethod = note.inputMethod || note.inputmethod || "manual";
 
-    if (coreThought && coreThought !== title) {
-      memoryText += `💡 ${coreThought}\n\n`;
-    }
+      const inputMethodLabel =
+        inputMethod === "manual" ? "✍️ Manual Entry" : inputMethod;
 
-    memoryText += `📝 Memory
+      let memoryText = `🧠 ${title}\n\n`;
+
+      if (coreThought && coreThought !== title) {
+        memoryText += `💡 ${coreThought}\n\n`;
+      }
+
+      memoryText += `📝 Memory
 
 ${note.content}
 
@@ -440,17 +455,22 @@ ${inputMethodLabel}
 
 📅 ${createdDate}`;
 
-    getMemoryPosition(note.id, note.userId || note.userid, async (position) => {
-      memoryText += `\n\n📖 ${position.current} / ${position.total}`;
+      getMemoryPosition(
+        note.id,
+        note.userId || note.userid,
+        async (position) => {
+          memoryText += `\n\n📖 ${position.current} / ${position.total}`;
 
-      await ctx.editMessageText(memoryText, {
-        reply_markup: viewNoteKeyboard(note.id),
-      });
+          await ctx.editMessageText(memoryText, {
+            reply_markup: viewNoteKeyboard(note.id),
+          });
+        },
+      );
+
+      return;
     });
-
-    return;
-  });
-});
+  },
+);
 
 bot.callbackQuery(/^back_/, async (ctx) => {
   const navigation = navigationStore.get(ctx.from.id);
@@ -885,7 +905,7 @@ bot.on("message:text", async (ctx) => {
               [
                 {
                   text: "📖 View Updated Memory",
-                  callback_data: `view_${noteId}`,
+                  callback_data: `updated_view_${noteId}`,
                 },
               ],
             ],
