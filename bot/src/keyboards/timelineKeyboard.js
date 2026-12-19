@@ -3,6 +3,20 @@ const { InlineKeyboard } = require("grammy");
 function timelineKeyboard(notes, page = 1, mode = "journey") {
   const keyboard = new InlineKeyboard();
 
+  if (notes.length === 0) {
+    keyboard.text(
+      mode === "journey" ? "✅ 🧭 Journey" : "🧭 Journey",
+      "timeline_mode_journey",
+    );
+
+    keyboard.text(
+      mode === "recent" ? "✅ ⚡ Recent" : "⚡ Recent",
+      "timeline_mode_recent",
+    );
+
+    return keyboard;
+  }
+
   const pageSize = 5;
 
   const start = (page - 1) * pageSize;
