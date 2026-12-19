@@ -879,9 +879,18 @@ bot.on("message:text", async (ctx) => {
       noteEditMode.delete(ctx.from.id);
 
       if (success) {
-        await ctx.reply("✅ Memory updated.");
-
-        await notesCommand(ctx);
+        await ctx.reply("✅ Memory updated successfully!", {
+          reply_markup: {
+            inline_keyboard: [
+              [
+                {
+                  text: "📖 View Updated Memory",
+                  callback_data: `view_${noteId}`,
+                },
+              ],
+            ],
+          },
+        });
       } else {
         await ctx.reply("❌ Memory not found.");
       }
