@@ -32,10 +32,17 @@ function renderTimeline(notes, page = 1, mode = "journey") {
   text += `📖 Showing entries ${rangeStart}-${rangeEnd}\n\n`;
 
   visibleNotes.forEach((note, index) => {
-    const createdDate =
-      note.createdAt || note.createdat
-        ? new Date(note.createdAt || note.createdat).toISOString().split("T")[0]
-        : "Unknown";
+    const rawDate = note.createdAt || note.createdat;
+
+    let createdDate = "Unknown";
+
+    if (rawDate) {
+      const parsedDate = new Date(rawDate);
+
+      if (Number.isFinite(parsedDate.getTime())) {
+        createdDate = parsedDate.toISOString().split("T")[0];
+      }
+    }
 
     const position = start + index + 1;
 
