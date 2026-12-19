@@ -16,7 +16,7 @@ Nexus Assistant is developed incrementally as both a practical software engineer
 
 ### v0.7.0 — Memory Search & Timeline Experience
 
-**Release Status:** Ready for Release
+**Release Status:** Released
 
 This version introduces significant improvements to memory exploration, navigation, and editing.
 
@@ -199,14 +199,14 @@ Localization continues to evolve as the project develops.
 
 ## 🗺 Roadmap
 
-| Version | Focus                               | Status            |
-| ------- | ----------------------------------- | ----------------- |
-| v0.5.0  | Notes & Database                    | Completed         |
-| v0.6.0  | Cloud Deployment                    | Completed         |
-| v0.6.1  | UX Polish                           | Completed         |
-| v0.7.0  | Memory Search & Timeline Experience | Ready for Release |
-| v0.8.0  | Memory Experience Enhancements      | Planned           |
-| v1.1.0  | Nexus Mini App                      | Planned           |
+| Version | Focus                               | Status    |
+| ------- | ----------------------------------- | --------- |
+| v0.5.0  | Notes & Database                    | Completed |
+| v0.6.0  | Cloud Deployment                    | Completed |
+| v0.6.1  | UX Polish                           | Completed |
+| v0.7.0  | Memory Search & Timeline Experience | Released  |
+| v0.8.0  | Memory Experience Enhancements      | Planned   |
+| v1.1.0  | Nexus Mini App                      | Planned   |
 
 For the detailed development roadmap, see [Project Roadmap](docs/roadmap.md).
 
