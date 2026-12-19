@@ -1,292 +1,259 @@
 # Nexus Assistant
 
-Personal Memory & AI Assistant inside Telegram
+### Personal Memory Platform & AI Assistant for Telegram
 
-## Status
+Nexus Assistant is an evolving personal memory platform built around a simple idea:
 
-✅ Online and running in production
+**Every memory matters. Every story deserves to be remembered.**
 
-✅ Hosted on Northflank
+The project focuses on helping people capture, organize, explore, and rediscover their personal memories through an accessible Telegram interface.
 
-✅ Automatic deployment from GitHub
-
-✅ SQLite persistent storage
-
-✅ Telegram Bot available 24/7
+Nexus Assistant is developed incrementally as both a practical software engineering project and a long-term product vision.
 
 ---
 
-## Current Version
+## 🚀 Current Release
 
-### v0.6.0 - Cloud Deployment Release
+### v0.7.0 — Memory Search & Timeline Experience
 
-Release date: 2026-11-23
+**Release Status:** Ready for Release
 
----
+This version introduces significant improvements to memory exploration, navigation, and editing.
 
-## Tech Stack
+### Highlights
 
-- Node.js
-- Grammy
-- SQLite
-- GitHub
-- Northflank
-- Telegram Bot API
-
----
-
-## About
-
-Nexus Assistant is a long-term project that evolves from a simple Telegram bot into a complete AI-powered automation platform.
-
-The project is being developed step by step as a public portfolio and product journey.
+- 🔍 Memory Search by title, keyword, or memory number
+- 📚 Full Search Results with pagination
+- 📜 Interactive Memory Timeline
+- 🧭 Journey Mode: explore memories from oldest to newest
+- ⚡ Recent Mode: explore memories from newest to oldest
+- 📖 Memory Reader with contextual navigation
+- ✏️ Improved Memory Editing experience
+- ❌ Cancel Editing functionality
+- 🔄 View Updated Memory after editing
 
 ---
 
-## Vision
+## 🌐 Deployment Status
 
-Nexus Assistant aims to combine:
+- ✅ Deployed on Northflank
+- ✅ GitHub-based automatic deployment
+- ✅ Persistent database storage
+- ✅ Telegram Bot available online
 
-- AI Assistance
-- Smart Notes
-- Business Automations
-- Email Integrations
-- Document Processing
-- Telegram Mini Apps
-- Subscription System
-- Wallet & Payments
-- Future TON Integration
+The project is actively developed and tested in a cloud environment.
 
 ---
 
-## Supported Languages
+## 🛠 Technology Stack
+
+| Technology       | Purpose                     |
+| ---------------- | --------------------------- |
+| Node.js          | Application runtime         |
+| JavaScript       | Application logic           |
+| grammY           | Telegram Bot framework      |
+| SQLite           | Local database support      |
+| PostgreSQL       | Database integration        |
+| GitHub           | Source control and releases |
+| Northflank       | Cloud hosting               |
+| Telegram Bot API | Telegram integration        |
+
+---
+
+## 🧠 Memory System
+
+The Memory System is the central component of Nexus Assistant.
+
+It provides a foundation for recording, organizing, and exploring personal experiences and ideas.
+
+### Memory Management
+
+- Create Memory
+- View Memory
+- Edit Memory
+- Delete Memory
+- Memory Library
+- Memory Reader
+
+### Memory Search
+
+Users can search saved memories by:
+
+- Memory number
+- Title
+- Keyword
+- Related idea
+
+Search results provide direct access to individual memories.
+
+Full Search Results support paginated navigation.
+
+### Memory Timeline
+
+The Memory Timeline provides two exploration modes.
+
+**🧭 Journey Mode**
+
+Explore memories chronologically, beginning with the earliest recorded memories.
+
+**⚡ Recent Mode**
+
+Explore memories in reverse chronological order, starting with the most recent memories.
+
+Both modes provide:
+
+- Paginated memory lists
+- Direct memory selection
+- Memory Reader integration
+- Interactive navigation
+
+### Memory Reader
+
+The Memory Reader provides:
+
+- Memory title and content
+- Creation date
+- Memory context
+- Memory position
+- Previous and Next navigation
+- Back navigation
+- Edit and Delete actions
+
+### Memory Editing
+
+The Telegram editing experience includes:
+
+- Clear editing instructions
+- Full memory content replacement
+- Cancel Editing
+- View Updated Memory
+- Navigation state preservation
+
+Advanced editing capabilities are planned for the future Nexus Mini App.
+
+---
+
+## 📸 Screenshots
+
+### Memory Search - Full Results
+
+![Full Search Results](assets/screenshots/v0.7.0/nexus-v0.7.0-full-search-results.png)
+
+### Memory Timeline - Journey Mode
+
+![Memory Timeline Journey Mode](assets/screenshots/v0.7.0/nexus-v0.7.0-timeline-journey.png)
+
+### Memory Timeline - Recent Mode
+
+![Memory Timeline Recent Mode](assets/screenshots/v0.7.0/nexus-v0.7.0-timeline-recent.png)
+
+### Memory Reader
+
+![Memory Reader](assets/screenshots/v0.7.0/nexus-v0.7.0-memory-reader.png)
+
+### Memory Editing
+
+![Memory Editing](assets/screenshots/v0.7.0/nexus-v0.7.0-memory-editing.png)
+
+---
+
+## 🧩 Platform Modules
+
+### Implemented
+
+- Telegram Bot Core
+- User Registration
+- User Profiles
+- Language Settings
+- Memory Management
+- Memory Search
+- Memory Timeline
+- Memory Reader
+- Memory Editing
+- SQLite Database Integration
+- Cloud Deployment
+
+### Planned
+
+- Advanced Memory Experience
+- Nexus Mini App
+- AI-assisted Memory Exploration
+- Multimedia Memories
+- Accessibility Enhancements
+- Additional Platform Integrations
+
+---
+
+## 🌍 Supported Languages
+
+The platform includes language settings for:
 
 - 🇬🇧 English
 - 🇪🇸 Spanish
 - 🇷🇺 Russian
 - 🇬🇪 Georgian
 
----
-
-## Implemented Features
-
-### Core Platform
-
-- Telegram Bot Core
-- Navigation System
-- Home Navigation
-- User Registration System
-- User Activity Tracking
-
-### User Management
-
-- User Profiles
-- Profile Module
-- Language Settings
-- User Language Persistence
-- Multi-language Support (EN, ES, RU, KA)
-
-### Notes System
-
-- Notes Module
-- Create Notes
-- View Notes
-- Edit Notes
-- Delete Notes
-- Full CRUD Operations
-- Notes Keyboard
-- Notes Database Module
-- Inline Note Editing
-- Inline Note Deletion
-- Notes Card Interface
-- Hidden Database IDs
-
-### Infrastructure
-
-- SQLite Integration
-- Production Cloud Deployment
-- GitHub CI/CD
-- Automatic Deployment
-- Northflank Hosting
-- 24/7 Availability
-
-### Additional Modules
-
-- Settings Module
-- Help Module
+Localization continues to evolve as the project develops.
 
 ---
 
-## Screenshots
+## 🗺 Roadmap
 
-### Main Menu
+| Version | Focus                               | Status            |
+| ------- | ----------------------------------- | ----------------- |
+| v0.5.0  | Notes & Database                    | Completed         |
+| v0.6.0  | Cloud Deployment                    | Completed         |
+| v0.6.1  | UX Polish                           | Completed         |
+| v0.7.0  | Memory Search & Timeline Experience | Ready for Release |
+| v0.8.0  | Memory Experience Enhancements      | Planned           |
+| v1.1.0  | Nexus Mini App                      | Planned           |
 
-![Home Screen](assets/screenshots/home-screen.png)
-
-### Notes Module
-
-![Notes Screen](assets/screenshots/notes-screen.png)
-
-### About Nexus
-
-![About Screen](assets/screenshots/about-screen.png)
-
-### Language Settings
-
-![Settings Screen](assets/screenshots/settings-screen.png)
+For the detailed development roadmap, see [Project Roadmap](docs/roadmap.md).
 
 ---
 
-## Version History
+## 📚 Documentation
 
-### v0.6.0 - Cloud Deployment Release
-
-Release date: 2026-11-23
-
-Features:
-
-- First successful cloud deployment
-- Northflank hosting configured
-- GitHub CI/CD pipeline configured
-- Automatic deployment enabled
-- SQLite persistence in production
-- Telegram Bot available 24/7
-- Notes CRUD validated in cloud
-- User Profiles validated in cloud
-- Multi-language support validated in cloud
-- Hidden note database IDs
-- Notes card-based interface
-- Inline note editing
-- Inline note deletion
-- Improved Notes UX
-- Deployment documentation added
+- [Architecture](docs/architecture.md)
+- [Roadmap](docs/roadmap.md)
+- [Version History](docs/versions.md)
+- [Memory Unit Specification](docs/memory-unit-specification.md)
+- [Nexus Memory Vision](docs/nexus-memory-vision.md)
+- [Mini App Architecture](docs/mini-app-architecture.md)
+- [Deployment](docs/deployment.md)
+- [Changelog](CHANGELOG.md)
 
 ---
 
-### v0.5.0 - Notes & Database
+## 🔭 Development Journey
 
-Release date: 2026-11-21
+Nexus Assistant is being developed through small, testable improvements.
 
-Features:
+The project demonstrates practical experience with:
 
-- SQLite Notes Storage
-- Notes Model
-- Notes Repository
-- Notes Service
-- Create Notes
-- View Notes
-- Edit Notes
-- Delete Notes
-- Full CRUD Support
-- Notes Keyboard
-- Notes UI Improvements
+- Backend development using Node.js
+- Telegram Bot development
+- Database integration
+- Interactive user interface design
+- State management
+- Search and pagination
+- Cloud deployment
+- Git version control
+- Technical documentation
+- Iterative product development
 
----
-
-### v0.4.2 - Language Settings
-
-Release date: 2026-11-17
-
-Features:
-
-- Language Settings screen added
-- Language keyboard implemented
-- SQLite language persistence implemented
-- User language update support added
-- Profile language synchronization implemented
-- Settings language synchronization implemented
-- Map cache synchronization improved
-- First fully functional user preference added
+Each release builds on the previous version, gradually transforming a Telegram bot into a more capable personal memory platform.
 
 ---
 
-### v0.4.1 - UX & Navigation Update
-
-Release date: 2026-11-15
-
-Features:
-
-- Home navigation button added
-- Main screen redesigned
-- Help section improved
-- User onboarding improved
-- Start flow improved
-- Navigation usability enhanced
-- Registration moved to application entry point
-
----
-
-### v0.3.0 - User Profiles
-
-Release date: 2026-11-13
-
-Features:
-
-- User Model implemented
-- User Store implemented
-- User Service implemented
-- Automatic user creation
-- User Profile section upgraded
-- Telegram ID support added
-- Registration date tracking
-- Last activity tracking
-- Foundation for subscriptions
-- Foundation for NX Credits
-
----
-
-## Roadmap
-
-### ✅ v0.1.0
-Foundation
-
-### ✅ v0.2.0
-Navigation System
-
-### ✅ v0.3.0
-User Profiles
-
-### ✅ v0.4.0
-Language Settings
-
-### ✅ v0.5.0
-Notes & Database
-
-### ✅ v0.6.0
-Cloud Deployment Release
-
-### 🚧 v0.6.1
-
-UX Polish
-
-- Better Notes synchronization
-- Cleaner service messages
-- Notes UI refinement
-- Chat history cleanup
-
-### 🚧 v0.7.0
-Telegram Mini App
-
-### 🔮 v0.8.0
-AI Assistant
-
-### 🔮 v0.9.0
-Automations
-
-### 🎯 v1.0.0
-Nexus Memory Platform
-
----
-
-## Documentation
-
-- docs/architecture.md
-- docs/roadmap.md
-- docs/versions.md
-- docs/deployment.md
-
----
-
-## Author
+## 👨‍💻 Author
 
 Created and maintained by **vash-dev0p**.
+
+Nexus Assistant is an independent software development and product design project.
+
+---
+
+## 📄 License
+
+See [LICENSE](LICENSE).
