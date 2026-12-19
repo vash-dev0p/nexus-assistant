@@ -377,7 +377,43 @@ bot.callbackQuery(/^edit_/, async (ctx) => {
       "💡 Tip: Copy your original text, make your changes, and send the complete updated version.\n\n" +
       "Advanced editing is planned for Nexus Mini App.\n\n" +
       "📝 Send your updated memory.",
+    {
+      reply_markup: {
+        inline_keyboard: [
+          [
+            {
+              text: "❌ Cancel Editing",
+              callback_data: "cancel_memory_edit",
+            },
+          ],
+        ],
+      },
+    },
   );
+});
+
+bot.callbackQuery("cancel_memory_edit", async (ctx) => {
+  const userId = ctx.from.id;
+
+  if (!noteEditMode.has(userId)) {
+    await ctx.answerCallbackQuery({
+      text: "ℹ️ No active editing session",
+    });
+
+    return;
+  }
+
+  noteEditMode.delete(userId);
+
+  await ctx.answerCallbackQuery({
+    text: "✅ Editing cancelled",
+  });
+
+  await ctx.editMessageReplyMarkup({
+    inline_keyboard: [],
+  });
+
+  await ctx.reply("✅ Editing cancelled. Your memory was not changed.");
 });
 
 bot.callbackQuery(
