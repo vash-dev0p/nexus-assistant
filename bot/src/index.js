@@ -394,13 +394,12 @@ bot.callbackQuery(/^(view_|timeline_view_|search_view_)\d+$/, async (ctx) => {
     });
   }
 
+  await ctx.answerCallbackQuery();
+
   getSingleNote(noteId, async (note) => {
     console.log("VIEW NOTE:", note);
     if (!note) {
-      await ctx.answerCallbackQuery({
-        text: "❌ Memory not found",
-      });
-
+      await ctx.reply("❌ Memory not found");
       return;
     }
 
