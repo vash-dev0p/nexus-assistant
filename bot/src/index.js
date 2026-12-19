@@ -366,7 +366,14 @@ bot.callbackQuery(/^edit_/, async (ctx) => {
     text: "✏ Edit mode",
   });
 
-  await ctx.reply("✏ Send new memory content.");
+  await ctx.reply(
+    "✏️ Edit Memory\n\n" +
+      "ℹ️ Editing in Telegram is simplified.\n\n" +
+      "Your new text will replace the existing memory content, not just the part you want to change.\n\n" +
+      "💡 Tip: Copy your original text, make your changes, and send the complete updated version.\n\n" +
+      "Advanced editing is planned for Nexus Mini App.\n\n" +
+      "📝 Send your updated memory.",
+  );
 });
 
 bot.callbackQuery(/^(view_|timeline_view_|search_view_)\d+$/, async (ctx) => {
@@ -852,7 +859,14 @@ bot.on("message:text", async (ctx) => {
 
       noteEditMode.set(ctx.from.id, noteId);
 
-      await ctx.reply("✏ Send new memory content.");
+      await ctx.reply(
+        "✏️ Edit Memory\n\n" +
+          "ℹ️ Editing in Telegram is simplified.\n\n" +
+          "Your new text will replace the existing memory content, not just the part you want to change.\n\n" +
+          "💡 Tip: Copy your original text, make your changes, and send the complete updated version.\n\n" +
+          "Advanced editing is planned for Nexus Mini App.\n\n" +
+          "📝 Send your updated memory.",
+      );
 
       return;
     }
