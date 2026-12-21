@@ -12,9 +12,28 @@ Nexus Assistant is developed incrementally as both a practical software engineer
 
 ---
 
-## 🚀 Current Release
+## 🚀 Release Status
 
-### v0.7.0 — Memory Search & Timeline Experience
+### Latest Product Release: v0.8.0 — Memory Security Hardening
+
+The latest product release focuses on memory privacy,
+automated security testing, and dependency security.
+
+The production implementation is maintained in a private repository.
+
+### v0.8.0 Highlights
+
+- User-level access controls for personal memories
+- Safer memory editing, deletion, and navigation
+- Automated security regression tests
+- GitHub Actions CI verification
+- Dependency security improvements
+- PostgreSQL-backed production storage
+
+These improvements are available in the private production version.
+The public repository remains a portfolio snapshot of v0.7.0.
+
+### Public Portfolio Version: v0.7.0 — Memory Search & Timeline Experience
 
 **Release Status:** Released
 
@@ -199,14 +218,18 @@ Localization continues to evolve as the project develops.
 
 ## 🗺 Roadmap
 
-| Version | Focus                               | Status    |
-| ------- | ----------------------------------- | --------- |
-| v0.5.0  | Notes & Database                    | Completed |
-| v0.6.0  | Cloud Deployment                    | Completed |
-| v0.6.1  | UX Polish                           | Completed |
-| v0.7.0  | Memory Search & Timeline Experience | Released  |
-| v0.8.0  | Memory Experience Enhancements      | Planned   |
-| v1.1.0  | Nexus Mini App                      | Planned   |
+| Version | Focus                               | Status             |
+| ------- | ----------------------------------- | ------------------ |
+| v0.5.0  | Notes & Database                    | Completed          |
+| v0.6.0  | Cloud Deployment                    | Completed          |
+| v0.6.1  | UX Polish                           | Completed          |
+| v0.7.0  | Memory Search & Timeline Experience | Public Portfolio   |
+| v0.8.0  | Memory Security Hardening           | Released (Private) |
+| v0.9.0  | Reliability & Monitoring            | Planned            |
+| v1.0.0  | Memory Experience Enhancements      | Planned            |
+| v1.1.0  | Telegram Mini App                   | Planned            |
+| v1.2.0  | AI Memory Assistant                 | Planned            |
+| v1.3.0  | Memory Automations                  | Planned            |
 
 For the detailed development roadmap, see [Project Roadmap](docs/roadmap.md).
 
